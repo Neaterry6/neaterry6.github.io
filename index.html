@@ -39,6 +39,279 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+    <!-- Glassmorphism theme. Everything on the page is a glass sheet:
+         translucent white on deep black, blurred, with a hairline light
+         border. The monochrome palette keeps the project screenshots the
+         only colour. -->
+    <style id="glass-theme">
+        :root {
+            --bg: #000000;
+            --ink: #f5f5f7;
+            --ink-dim: rgba(255, 255, 255, 0.62);
+            --ink-faint: rgba(255, 255, 255, 0.38);
+            --glass: rgba(255, 255, 255, 0.045);
+            --glass-strong: rgba(255, 255, 255, 0.085);
+            --glass-line: rgba(255, 255, 255, 0.09);
+            --glass-line-hi: rgba(255, 255, 255, 0.22);
+        }
+
+        * { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.18) transparent; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 8px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.32); }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(1100px 520px at 15% -5%, rgba(255,255,255,0.055), transparent 60%),
+                radial-gradient(900px 460px at 88% 14%, rgba(255,255,255,0.04), transparent 60%),
+                var(--bg);
+            color: var(--ink);
+            transition: none;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* faint grid, so the black field is not flat */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+            background-size: 64px 64px;
+            pointer-events: none;
+            z-index: 0;
+            -webkit-mask-image: radial-gradient(ellipse 95% 75% at 50% 0%, black 25%, transparent 90%);
+            mask-image: radial-gradient(ellipse 95% 75% at 50% 0%, black 25%, transparent 90%);
+        }
+
+        #particles { display: none; }
+
+        .glass {
+            background: linear-gradient(160deg, var(--glass-strong), var(--glass) 55%);
+            border: 1px solid var(--glass-line);
+            backdrop-filter: blur(22px) saturate(140%);
+            -webkit-backdrop-filter: blur(22px) saturate(140%);
+        }
+
+        .glass-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+            background: linear-gradient(160deg, var(--glass-strong), var(--glass) 55%);
+            border: 1px solid var(--glass-line);
+            backdrop-filter: blur(22px) saturate(140%);
+            -webkit-backdrop-filter: blur(22px) saturate(140%);
+            transition: transform .25s ease, border-color .25s ease, background .25s ease;
+        }
+        /* top edge highlight, glass catching light */
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .glass-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--glass-line-hi);
+            background: linear-gradient(160deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05) 55%);
+        }
+
+        .glass-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 15px;
+            border-radius: 999px;
+            background: var(--glass);
+            border: 1px solid var(--glass-line);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            font-size: 13px;
+            color: var(--ink-dim);
+            font-weight: 500;
+        }
+
+        .glass-tag {
+            display: inline-flex;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--ink-dim);
+            letter-spacing: .02em;
+            white-space: nowrap;
+        }
+
+        .gradient-text {
+            background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.55) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-hover { transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+        .card-hover:hover { transform: translateY(-3px); }
+
+        .shot-card { padding: 0; }
+        .shot-card .shot-frame {
+            position: relative;
+            aspect-ratio: 1280 / 660;
+            background: #0a0a0a;
+            border-bottom: 1px solid var(--glass-line);
+            overflow: hidden;
+        }
+        .shot-card .shot-frame::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: 44px;
+            pointer-events: none;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.055));
+            z-index: 1;
+        }
+        .shot-card .shot-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            filter: saturate(.85) contrast(1.04);
+            transition: transform .5s ease, filter .5s ease;
+        }        .shot-card .shot-link {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink-faint);
+            opacity: 0;
+            transition: opacity .2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .shot-card:hover .shot-link { opacity: 1; color: var(--ink); }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 14px;
+            background: #f5f5f7;
+            color: #000;
+            font-weight: 700;
+            font-size: 14px;
+            transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+            box-shadow: 0 8px 30px rgba(255,255,255,0.08);
+        }
+        .btn-primary:hover { background: #fff; transform: translateY(-1px); box-shadow: 0 12px 44px rgba(255,255,255,0.15); }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 14px;
+            background: var(--glass);
+            border: 1px solid var(--glass-line);
+            color: var(--ink);
+            font-weight: 600;
+            font-size: 14px;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: border-color .2s ease, background .2s ease, transform .2s ease;
+        }
+        .btn-ghost:hover { border-color: var(--glass-line-hi); background: var(--glass-strong); transform: translateY(-1px); }
+
+        .skill-bar {
+            height: 5px;
+            background: rgba(255,255,255,0.07);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .skill-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.85), rgba(255,255,255,0.35));
+            transition: width 1.4s cubic-bezier(.25,.8,.25,1);
+        }
+
+        .hero-orb {
+            position: absolute;
+            width: 520px;
+            height: 520px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -58%);
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.13), rgba(255,255,255,0.03) 45%, transparent 70%);
+            filter: blur(48px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .float { animation: float 4s ease-in-out infinite; }
+
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .55; }
+        }
+
+        .section-sub {
+            color: var(--ink-faint);
+            text-align: center;
+            max-width: 560px;
+            margin: 12px auto 0;
+            font-size: 15px;
+            line-height: 1.65;
+        }
+
+        .code-chip {
+            display: block;
+            margin-top: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            background: rgba(0,0,0,0.55);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 7px 11px;
+            color: var(--ink-dim);
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .field {
+            width: 100%;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--glass-line);
+            border-radius: 12px;
+            padding: 13px 16px;
+            font-size: 14px;
+            color: var(--ink);
+            outline: none;
+            font-family: inherit;
+            transition: border-color .2s ease, background .2s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .field::placeholder { color: var(--ink-faint); }
+        .field:focus { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.07); }
+    </style>
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -230,9 +503,7 @@
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.08);
             transition: border-color 0.25s, transform 0.25s;
-        }
-        .shot-card:hover { border-color: rgba(0, 245, 212, 0.3); }
-        /* A card with nowhere to go keeps its resting border and does not zoom:
+        }        /* A card with nowhere to go keeps its resting border and does not zoom:
            the hover lift is a promise that clicking does something. */
         .shot-static:hover { border-color: rgba(255, 255, 255, 0.08); }
         .shot-static:hover .shot-frame img { transform: none; }
@@ -270,11 +541,7 @@
             object-position: top center;
             display: block;
             transition: transform 0.5s ease;
-        }
-        .shot-card:hover .shot-frame img { transform: scale(1.03); }
-        .light .shot-card { background: #ffffff; border-color: #d8e0e8; }
-        .light .shot-card:hover { border-color: #0a6f66; }
-        .light .shot-frame { background: #eef2f6; border-color: #d8e0e8; }
+        }        .light .shot-card { background: #ffffff; border-color: #d8e0e8; }        .light .shot-frame { background: #eef2f6; border-color: #d8e0e8; }
         
         .skill-tag {
             background: var(--card);
@@ -341,32 +608,34 @@
     <div class="bg-grid"></div>
     <div id="particles"></div>
     
-    <!-- Theme Toggle -->
-    <button id="theme-toggle" class="fixed top-20 right-6 z-50 w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center hover:bg-white/20 transition-all">
+    <!-- the site is monochrome glass on black, so there is no light mode.
+         The toggle stays as a decorative glass button so the script that
+         drives it keeps working. -->
+    <button id="theme-toggle" class="fixed top-20 right-6 z-50 w-12 h-12 rounded-full flex items-center justify-center transition-all" style="background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);" title="deep black + white">
         <svg id="sun-icon" class="w-5 h-5 hidden dark:block text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 00-1.06-1.06l-1.59 1.591a.75.75 0 101.06 1.06l1.59-1.59zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 00-1.06-1.06l-1.591 1.591a.75.75 0 001.06 1.06l1.59-1.591z"/></svg>
         <svg id="moon-icon" class="w-5 h-5 block dark:hidden text-cyan-400" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.7-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd"/></svg>
     </button>
     
     <!-- Navbar -->
-    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-white/5">
+    <nav class="fixed top-0 left-0 right-0 z-50 border-b" style="background: rgba(0,0,0,0.55); backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%); border-color: var(--glass-line);">
         <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
             <a href="#" class="flex items-center gap-3">
-                <img src="/logo-mark.svg" width="40" height="40" alt="brokenXoxo" class="w-10 h-10">
-                <span class="font-bold text-xl text-white">broken<span class="gradient-text">Xoxo</span></span>
+                <img src="/logo-mark.svg" width="40" height="40" alt="brokenXoxo" class="w-10 h-10" style="filter: drop-shadow(0 0 14px rgba(255,255,255,0.25))">
+                <span class="font-bold text-xl text-white tracking-tight">broken<span class="gradient-text">Xoxo</span></span>
             </a>
-            <div class="hidden md:flex items-center gap-1 overflow-x-auto scrollbar-hide">
-                <a href="#about" class="nav-link text-gray-400 hover:text-cyan-400 transition-colors text-sm font-medium px-3 py-2 rounded-lg">About</a>
-                <a href="#projects" class="nav-link text-gray-400 hover:text-cyan-400 transition-colors text-sm font-medium px-3 py-2 rounded-lg">Projects</a>
-                <a href="/blog.html" class="nav-link text-gray-400 hover:text-cyan-400 transition-colors text-sm font-medium px-3 py-2 rounded-lg">Blog</a>
-                <a href="/anime.html" class="nav-link text-gray-400 hover:text-cyan-400 transition-colors text-sm font-medium px-3 py-2 rounded-lg">Anime</a>
-                <a href="/games.html" class="nav-link text-gray-400 hover:text-cyan-400 transition-colors text-sm font-medium px-3 py-2 rounded-lg">Games</a>
-                <a href="/uses.html" class="nav-link text-gray-400 hover:text-cyan-400 transition-colors text-sm font-medium px-3 py-2 rounded-lg">Uses</a>
-                <a href="/now.html" class="nav-link text-gray-400 hover:text-cyan-400 transition-colors text-sm font-medium px-3 py-2 rounded-lg">Now</a>
-                <a href="/guestbook.html" class="nav-link text-gray-400 hover:text-cyan-400 transition-colors text-sm font-medium px-3 py-2 rounded-lg">Guestbook</a>
-                <a href="/resume.html" class="nav-link text-gray-400 hover:text-cyan-400 transition-colors text-sm font-medium px-3 py-2 rounded-lg">Resume</a>
-                <a href="#contact" class="nav-link text-gray-400 hover:text-cyan-400 transition-colors text-sm font-medium px-3 py-2 rounded-lg">Contact</a>
-                <a href="https://github.com/Neaterry6" target="_blank" class="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-all">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            <div class="hidden md:flex items-center gap-1 overflow-x-auto" style="scrollbar-width: none">
+                <a href="#about" class="text-gray-400 hover:text-white transition-colors text-sm font-medium px-3 py-2 rounded-lg hover:bg-white/5">About</a>
+                <a href="#projects" class="text-gray-400 hover:text-white transition-colors text-sm font-medium px-3 py-2 rounded-lg hover:bg-white/5">Projects</a>
+                <a href="/blog.html" class="text-gray-400 hover:text-white transition-colors text-sm font-medium px-3 py-2 rounded-lg hover:bg-white/5">Blog</a>
+                <a href="/anime.html" class="text-gray-400 hover:text-white transition-colors text-sm font-medium px-3 py-2 rounded-lg hover:bg-white/5">Anime</a>
+                <a href="/games.html" class="text-gray-400 hover:text-white transition-colors text-sm font-medium px-3 py-2 rounded-lg hover:bg-white/5">Games</a>
+                <a href="/uses.html" class="text-gray-400 hover:text-white transition-colors text-sm font-medium px-3 py-2 rounded-lg hover:bg-white/5">Uses</a>
+                <a href="/now.html" class="text-gray-400 hover:text-white transition-colors text-sm font-medium px-3 py-2 rounded-lg hover:bg-white/5">Now</a>
+                <a href="/guestbook.html" class="text-gray-400 hover:text-white transition-colors text-sm font-medium px-3 py-2 rounded-lg hover:bg-white/5">Guestbook</a>
+                <a href="/resume.html" class="text-gray-400 hover:text-white transition-colors text-sm font-medium px-3 py-2 rounded-lg hover:bg-white/5">Resume</a>
+                <a href="#contact" class="text-gray-400 hover:text-white transition-colors text-sm font-medium px-3 py-2 rounded-lg hover:bg-white/5">Contact</a>
+                <a href="https://github.com/Neaterry6" target="_blank" class="glass-pill ml-3 group">
+                    <svg class="w-5 h-5 text-white transition-transform group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                     <span class="text-sm font-medium">GitHub</span>
                 </a>
             </div>
@@ -375,77 +644,78 @@
     
     <!-- Hero -->
     <section class="min-h-screen flex items-center justify-center pt-20 px-6 relative">
+        <div class="hero-orb"></div>
         <div class="max-w-4xl mx-auto text-center relative z-10">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm mb-8 animate-pulse">
-                <span class="w-2 h-2 rounded-full bg-green-400"></span>
+            <div class="glass-pill mb-9 float" style="animation: pulse-soft 3s ease-in-out infinite; opacity:1">
+                <span class="w-2 h-2 rounded-full bg-white inline-block" style="box-shadow:0 0 12px rgba(255,255,255,.8)"></span>
                 Available for opportunities
             </div>
-            
+
             <div class="flex justify-center mb-7">
-                <img src="/logo-mark.svg" width="128" height="128" alt="brokenXoxo" class="w-32 h-32" style="filter: drop-shadow(0 0 42px rgba(157,78,221,.45))">
+                <img src="/logo-mark.svg" width="128" height="128" alt="brokenXoxo" class="w-28 h-28 float" style="filter: drop-shadow(0 0 32px rgba(255,255,255,.25))">
             </div>
 
             <h1 class="text-5xl sm:text-6xl md:text-7xl font-black tracking-tight mb-6 leading-none">
                 <span class="text-white">broken</span><span class="gradient-text">Xoxo</span>
             </h1>
 
-            <p class="text-gray-400 max-w-2xl mx-auto mb-8 leading-relaxed">
+            <p class="text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed text-[15px]">
                 I'm <strong class="text-white">Akewushola Abdulbakri Heisbroken</strong> — a full-stack developer and AI engineer building WhatsApp automation, AI agents and open-source APIs.
             </p>
-            
+
             <div class="flex flex-wrap gap-4 justify-center mb-12">
-                <a href="#projects" class="btn-glow px-8 py-4 rounded-xl font-semibold text-gray-900 hover:scale-105 transition-transform">
-                    View Projects
-                </a>
-                <a href="https://github.com/Neaterry6" target="_blank" class="px-8 py-4 rounded-xl font-semibold border border-white/10 hover:bg-white/5 hover:border-white/20 transition-all">
+                <a href="#projects" class="btn-primary">View Projects</a>
+                <a href="https://github.com/Neaterry6" target="_blank" class="btn-ghost">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     GitHub Profile
                 </a>
-                <a href="/resume.html" class="px-8 py-4 rounded-xl font-semibold border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10 transition-all flex items-center gap-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <a href="/resume.html" class="btn-ghost">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                     View CV
                 </a>
             </div>
-            
+
             <div class="flex flex-wrap gap-3 justify-center">
-                <img src="https://komarev.com/ghpvc/?username=Neaterry6&label=Profile%20Views&color=blueviolet&style=for-the-badge" alt="Views" />
-                <img src="https://img.shields.io/github/followers/Neaterry6?logo=github&style=for-the-badge" alt="Followers" />
-                <img src="https://img.shields.io/github/stars/Neaterry6?logo=github&style=for-the-badge" alt="Stars" />
-                <img src="https://img.shields.io/badge/Open%20Source-Lover-blueviolet?style=for-the-badge" alt="Open Source" />
-                <img src="https://img.shields.io/badge/AI-Developer-00C896?style=for-the-badge" alt="AI Developer" />
+                <span class="glass-tag">Open Source</span>
+                <span class="glass-tag">10 npm packages</span>
+                <span class="glass-tag">Baileys / WhatsApp</span>
+                <span class="glass-tag">AI Agents</span>
+                <span class="glass-tag">Node.js</span>
             </div>
         </div>
     </section>
     
     <!-- Stats -->
-    <section id="stats" class="py-20 px-6">
+    <section id="stats" class="py-20 px-6 relative z-10">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold text-center mb-12 gradient-text">Live GitHub Statistics</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
-                <div class="stat-card rounded-2xl p-8 text-center card-hover">
-                    <div class="text-cyan-400 mb-3"><svg class="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg></div>
-                    <div class="text-4xl font-black text-white mb-1" id="stat-repos">Loading...</div>
-                    <div class="text-sm text-gray-500 uppercase tracking-wider">Repositories</div>
+            <h2 class="text-3xl font-bold text-center mb-4 gradient-text">Live GitHub Statistics</h2>
+            <p class="section-sub mb-14">Live from the GitHub API, with a cached fallback when the API is rate-limited.</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <div class="glass-card p-7 text-center card-hover">
+                    <div class="text-white mb-3" style="opacity:.85"><svg class="w-7 h-7 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg></div>
+                    <div class="text-3xl font-black text-white mb-1 tracking-tight" id="stat-repos">Loading...</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-widest">Repositories</div>
                 </div>
-                <div class="stat-card rounded-2xl p-8 text-center card-hover">
-                    <div class="text-yellow-400 mb-3"><svg class="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-                    <div class="text-4xl font-black text-white mb-1" id="stat-stars">Loading...</div>
-                    <div class="text-sm text-gray-500 uppercase tracking-wider">Total Stars</div>
+                <div class="glass-card p-7 text-center card-hover">
+                    <div class="text-white mb-3" style="opacity:.85"><svg class="w-7 h-7 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                    <div class="text-3xl font-black text-white mb-1 tracking-tight" id="stat-stars">Loading...</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-widest">Total Stars</div>
                 </div>
-                <div class="stat-card rounded-2xl p-8 text-center card-hover">
-                    <div class="text-purple-400 mb-3"><svg class="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>
-                    <div class="text-4xl font-black text-white mb-1" id="stat-followers">Loading...</div>
-                    <div class="text-sm text-gray-500 uppercase tracking-wider">Followers</div>
+                <div class="glass-card p-7 text-center card-hover">
+                    <div class="text-white mb-3" style="opacity:.85"><svg class="w-7 h-7 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>
+                    <div class="text-3xl font-black text-white mb-1 tracking-tight" id="stat-followers">Loading...</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-widest">Followers</div>
                 </div>
-                <div class="stat-card rounded-2xl p-8 text-center card-hover">
-                    <div class="text-pink-400 mb-3"><svg class="w-10 h-10 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg></div>
-                    <div class="text-4xl font-black text-white mb-1" id="stat-forks">Loading...</div>
-                    <div class="text-sm text-gray-500 uppercase tracking-wider">Forks</div>
+                <div class="glass-card p-7 text-center card-hover">
+                    <div class="text-white mb-3" style="opacity:.85"><svg class="w-7 h-7 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg></div>
+                    <div class="text-3xl font-black text-white mb-1 tracking-tight" id="stat-forks">Loading...</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-widest">Forks</div>
                 </div>
             </div>
-            
+
             <!-- Languages Chart -->
-            <div class="stat-card rounded-2xl p-8">
-                <h3 class="text-xl font-bold mb-6 text-center">Top Languages</h3>
+            <div class="glass-card p-8">
+                <h3 class="text-lg font-bold mb-6 text-center text-white">Top Languages</h3>
                 <div class="max-w-md mx-auto">
                     <canvas id="langChart"></canvas>
                 </div>
@@ -454,17 +724,18 @@
     </section>
     
     <!-- About -->
-    <section id="about" class="py-20 px-6">
+    <section id="about" class="py-20 px-6 relative z-10">
         <div class="max-w-4xl mx-auto">
-            <h2 class="text-3xl font-bold text-center mb-12 gradient-text">🚀 Who Am I?</h2>
-            <div class="stat-card rounded-2xl p-8 card-hover">
+            <h2 class="text-3xl font-bold text-center mb-4 gradient-text">Who Am I?</h2>
+            <p class="section-sub mb-12">Full stack, end to end.</p>
+            <div class="glass-card p-8 card-hover">
                 <p class="text-lg text-gray-300 leading-relaxed mb-6">
-                    I'm <strong class="text-white">Akewushola Abdulbakri Heisbroken</strong>, a passionate <strong class="text-cyan-400">Full Stack Developer</strong> from Nigeria who enjoys creating modern web applications, AI-powered tools, and software that solves real problems.
+                    I'm <strong class="text-white">Akewushola Abdulbakri Heisbroken</strong>, a <strong class="text-white">Full Stack Developer</strong> from Nigeria who builds modern web applications, AI-powered tools, and software that solves real problems.
                 </p>
                 <p class="text-gray-400 leading-relaxed mb-6">
-                    When I'm not coding, you'll probably find me exploring new technologies and building creative projects.
+                    When I'm not coding, I'm exploring new technologies and shipping the next thing.
                 </p>
-                <blockquote class="border-l-4 border-cyan-400 pl-6 py-4 bg-cyan-400/5 rounded-r-lg">
+                <blockquote class="border-l-2 pl-6 py-4" style="border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.03);">
                     <p class="text-xl text-white font-medium italic">Build products that people genuinely enjoy using.</p>
                 </blockquote>
             </div>
@@ -476,119 +747,123 @@
         <div class="max-w-6xl mx-auto">
             <h2 class="text-3xl font-bold text-center mb-4 gradient-text">Featured Projects</h2>
             <p class="text-center mb-4">
-                <a href="/projects.html" class="text-sm text-cyan-400 hover:underline">See all 15 projects &rarr;</a>
+                <a href="/projects.html" class="text-sm hover:underline" style="color: var(--ink-dim)">See all projects &rarr;</a>
             </p>
-            <p class="text-center text-gray-500 mb-14 max-w-2xl mx-auto">Ten packages live on npm, plus the platforms and APIs behind them — most with zero runtime dependencies.</p>
+            <p class="section-sub mb-14">Ten packages live on npm, plus the platforms and APIs behind them, most with zero runtime dependencies.</p>
 
             <div class="flex items-center justify-center gap-3 mb-8">
-                <span class="text-xl font-bold text-white">&#128230; Published on npm</span>
-                <span class="text-xs px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 font-bold">10 packages</span>
+                <span class="text-lg font-bold text-white">Published on npm</span>
+                <span class="glass-tag" style="font-weight:700">10 packages</span>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-20">
-                <a href="https://www.npmjs.com/package/broken-anime-api" target="_blank" rel="noopener" class="project-card rounded-2xl p-5 card-hover block">
+                <a href="https://www.npmjs.com/package/broken-anime-api" target="_blank" rel="noopener" class="glass-card p-5 card-hover block">
                     <div class="flex items-start justify-between gap-3 mb-3">
                         <h3 class="font-bold text-white text-base leading-tight">broken-anime-api</h3>
-                        <span class="text-xs px-2 py-1 rounded-full border font-bold whitespace-nowrap bg-cyan-500/10 border-cyan-500/20 text-cyan-400">Anime</span>
+                        <span class="glass-tag">Anime</span>
                     </div>
-                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">Real anime data — search, characters, trending and recommendations.</p>
-                    <code class="block text-xs text-cyan-300 bg-black/40 border border-white/5 rounded-lg px-3 py-2" style="font-family:'JetBrains Mono',monospace">npm i broken-anime-api</code>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">Real anime data, search, characters, trending and recommendations.</p>
+                    <code class="code-chip">npm i broken-anime-api</code>
                 </a>
-                <a href="https://www.npmjs.com/package/broken-anime" target="_blank" rel="noopener" class="project-card rounded-2xl p-5 card-hover block">
+                <a href="https://www.npmjs.com/package/broken-anime" target="_blank" rel="noopener" class="glass-card p-5 card-hover block">
                     <div class="flex items-start justify-between gap-3 mb-3">
                         <h3 class="font-bold text-white text-base leading-tight">broken-anime</h3>
-                        <span class="text-xs px-2 py-1 rounded-full border font-bold whitespace-nowrap bg-cyan-500/10 border-cyan-500/20 text-cyan-400">Anime</span>
+                        <span class="glass-tag">Anime</span>
                     </div>
                     <p class="text-gray-400 text-sm mb-4 leading-relaxed">Anime images and 59 reaction GIFs. No API key needed.</p>
-                    <code class="block text-xs text-cyan-300 bg-black/40 border border-white/5 rounded-lg px-3 py-2" style="font-family:'JetBrains Mono',monospace">npm i broken-anime</code>
+                    <code class="code-chip">npm i broken-anime</code>
                 </a>
-                <a href="https://www.npmjs.com/package/broken-anime-card" target="_blank" rel="noopener" class="project-card rounded-2xl p-5 card-hover block">
+                <a href="https://www.npmjs.com/package/broken-anime-card" target="_blank" rel="noopener" class="glass-card p-5 card-hover block">
                     <div class="flex items-start justify-between gap-3 mb-3">
                         <h3 class="font-bold text-white text-base leading-tight">broken-anime-card</h3>
-                        <span class="text-xs px-2 py-1 rounded-full border font-bold whitespace-nowrap bg-cyan-500/10 border-cyan-500/20 text-cyan-400">Anime</span>
+                        <span class="glass-tag">Anime</span>
                     </div>
-                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">Render anime character trading cards as SVG.</p>
-                    <code class="block text-xs text-cyan-300 bg-black/40 border border-white/5 rounded-lg px-3 py-2" style="font-family:'JetBrains Mono',monospace">npm i broken-anime-card</code>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">Renders anime character trading cards as SVG.</p>
+                    <code class="code-chip">npm i broken-anime-card</code>
                 </a>
-                <a href="https://www.npmjs.com/package/broken-anime-card-api" target="_blank" rel="noopener" class="project-card rounded-2xl p-5 card-hover block">
+                <a href="https://www.npmjs.com/package/broken-anime-card-api" target="_blank" rel="noopener" class="glass-card p-5 card-hover block">
                     <div class="flex items-start justify-between gap-3 mb-3">
                         <h3 class="font-bold text-white text-base leading-tight">broken-anime-card-api</h3>
-                        <span class="text-xs px-2 py-1 rounded-full border font-bold whitespace-nowrap bg-cyan-500/10 border-cyan-500/20 text-cyan-400">Anime</span>
+                        <span class="glass-tag">Anime</span>
                     </div>
-                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">Self-hosted card REST API — real data, no headless browser.</p>
-                    <code class="block text-xs text-cyan-300 bg-black/40 border border-white/5 rounded-lg px-3 py-2" style="font-family:'JetBrains Mono',monospace">npm i broken-anime-card-api</code>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">Self-hosted card REST API, real data, no headless browser.</p>
+                    <code class="code-chip">npm i broken-anime-card-api</code>
                 </a>
-                <a href="https://www.npmjs.com/package/broken-manga" target="_blank" rel="noopener" class="project-card rounded-2xl p-5 card-hover block">
+                <a href="https://www.npmjs.com/package/broken-manga" target="_blank" rel="noopener" class="glass-card p-5 card-hover block">
                     <div class="flex items-start justify-between gap-3 mb-3">
                         <h3 class="font-bold text-white text-base leading-tight">broken-manga</h3>
-                        <span class="text-xs px-2 py-1 rounded-full border font-bold whitespace-nowrap bg-purple-500/10 border-purple-500/20 text-purple-400">Manga</span>
+                        <span class="glass-tag">Manga</span>
                     </div>
                     <p class="text-gray-400 text-sm mb-4 leading-relaxed">Manga search, chapters and page images.</p>
-                    <code class="block text-xs text-cyan-300 bg-black/40 border border-white/5 rounded-lg px-3 py-2" style="font-family:'JetBrains Mono',monospace">npm i broken-manga</code>
+                    <code class="code-chip">npm i broken-manga</code>
                 </a>
-                <a href="https://www.npmjs.com/package/broken-hentai" target="_blank" rel="noopener" class="project-card rounded-2xl p-5 card-hover block">
+                <a href="https://www.npmjs.com/package/broken-hentai" target="_blank" rel="noopener" class="glass-card p-5 card-hover block">
                     <div class="flex items-start justify-between gap-3 mb-3">
                         <h3 class="font-bold text-white text-base leading-tight">broken-hentai</h3>
-                        <span class="text-xs px-2 py-1 rounded-full border font-bold whitespace-nowrap bg-pink-500/10 border-pink-500/20 text-pink-400">18+</span>
+                        <span class="glass-tag">18+</span>
                     </div>
-                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">Adult image search across 4 keyless providers.</p>
-                    <code class="block text-xs text-cyan-300 bg-black/40 border border-white/5 rounded-lg px-3 py-2" style="font-family:'JetBrains Mono',monospace">npm i broken-hentai</code>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">Adult image search across four keyless providers.</p>
+                    <code class="code-chip">npm i broken-hentai</code>
                 </a>
-                <a href="https://www.npmjs.com/package/broken-lyrics" target="_blank" rel="noopener" class="project-card rounded-2xl p-5 card-hover block">
+                <a href="https://www.npmjs.com/package/broken-lyrics" target="_blank" rel="noopener" class="glass-card p-5 card-hover block">
                     <div class="flex items-start justify-between gap-3 mb-3">
                         <h3 class="font-bold text-white text-base leading-tight">broken-lyrics</h3>
-                        <span class="text-xs px-2 py-1 rounded-full border font-bold whitespace-nowrap bg-purple-500/10 border-purple-500/20 text-purple-400">Media</span>
+                        <span class="glass-tag">Media</span>
                     </div>
                     <p class="text-gray-400 text-sm mb-4 leading-relaxed">Lyrics lookup and synced LRC parsing.</p>
-                    <code class="block text-xs text-cyan-300 bg-black/40 border border-white/5 rounded-lg px-3 py-2" style="font-family:'JetBrains Mono',monospace">npm i broken-lyrics</code>
+                    <code class="code-chip">npm i broken-lyrics</code>
                 </a>
-                <a href="https://www.npmjs.com/package/broken-translate" target="_blank" rel="noopener" class="project-card rounded-2xl p-5 card-hover block">
+                <a href="https://www.npmjs.com/package/broken-translate" target="_blank" rel="noopener" class="glass-card p-5 card-hover block">
                     <div class="flex items-start justify-between gap-3 mb-3">
                         <h3 class="font-bold text-white text-base leading-tight">broken-translate</h3>
-                        <span class="text-xs px-2 py-1 rounded-full border font-bold whitespace-nowrap bg-cyan-500/10 border-cyan-500/20 text-cyan-400">Utility</span>
+                        <span class="glass-tag">Utility</span>
                     </div>
                     <p class="text-gray-400 text-sm mb-4 leading-relaxed">Translation with auto-detect, batch and long-text support.</p>
-                    <code class="block text-xs text-cyan-300 bg-black/40 border border-white/5 rounded-lg px-3 py-2" style="font-family:'JetBrains Mono',monospace">npm i broken-translate</code>
+                    <code class="code-chip">npm i broken-translate</code>
                 </a>
-                <a href="https://www.npmjs.com/package/broken-roasts" target="_blank" rel="noopener" class="project-card rounded-2xl p-5 card-hover block">
+                <a href="https://www.npmjs.com/package/broken-roasts" target="_blank" rel="noopener" class="glass-card p-5 card-hover block">
                     <div class="flex items-start justify-between gap-3 mb-3">
                         <h3 class="font-bold text-white text-base leading-tight">broken-roasts</h3>
-                        <span class="text-xs px-2 py-1 rounded-full border font-bold whitespace-nowrap bg-cyan-500/10 border-cyan-500/20 text-cyan-400">Utility</span>
+                        <span class="glass-tag">Utility</span>
                     </div>
-                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">Roast generator — 5 flavours, works offline.</p>
-                    <code class="block text-xs text-cyan-300 bg-black/40 border border-white/5 rounded-lg px-3 py-2" style="font-family:'JetBrains Mono',monospace">npm i broken-roasts</code>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">Roast generator, five flavours, works offline.</p>
+                    <code class="code-chip">npm i broken-roasts</code>
                 </a>
-                <a href="https://www.npmjs.com/package/broken-wa-api" target="_blank" rel="noopener" class="project-card rounded-2xl p-5 card-hover block">
+                <a href="https://www.npmjs.com/package/broken-wa-api" target="_blank" rel="noopener" class="glass-card p-5 card-hover block">
                     <div class="flex items-start justify-between gap-3 mb-3">
                         <h3 class="font-bold text-white text-base leading-tight">broken-wa-api</h3>
-                        <span class="text-xs px-2 py-1 rounded-full border font-bold whitespace-nowrap bg-green-500/10 border-green-500/20 text-green-400">WhatsApp</span>
+                        <span class="glass-tag">WhatsApp</span>
                     </div>
-                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">WhatsApp API + SDK on Baileys — multi-session, buttons, webhooks.</p>
-                    <code class="block text-xs text-cyan-300 bg-black/40 border border-white/5 rounded-lg px-3 py-2" style="font-family:'JetBrains Mono',monospace">npm i broken-wa-api</code>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">WhatsApp API + SDK on Baileys, multi-session, buttons, webhooks.</p>
+                    <code class="code-chip">npm i broken-wa-api</code>
                 </a>
             </div>
 
             <div class="flex items-center justify-center gap-3 mb-8">
-                <span class="text-xl font-bold text-white">&#128640; Platforms &amp; APIs</span>
+                <span class="text-lg font-bold text-white">Platforms &amp; APIs</span>
             </div>
             <div class="grid md:grid-cols-2 gap-5">
-                <a href="https://github.com/Neaterry6/Broken-agent" target="_blank" rel="noopener" class="project-card rounded-2xl p-6 card-hover block">
+                <a href="https://github.com/Neaterry6/Broken-agent" target="_blank" rel="noopener" class="glass-card p-6 card-hover block">
                     <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center text-xl flex-none">&#129302;</div>
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-none" style="background: rgba(255,255,255,0.08); border: 1px solid var(--glass-line)">
+                            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7v3a1 1 0 0 1-1 1h-2a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2H4a1 1 0 0 1-1-1v-3a7 7 0 0 1 7-7h1V5.73A2 2 0 0 1 12 2z"/></svg>
+                        </div>
                         <div class="min-w-0">
                             <h3 class="font-bold text-white text-lg leading-tight">Broken-agent</h3>
                             <p class="text-sm text-gray-500">JavaScript • AI Workspace</p>
                         </div>
                     </div>
-                    <p class="text-gray-400 mb-4 leading-relaxed">AI chat workspace with a code editor, live preview pane and an admin dashboard — multi-model routing.</p>
+                    <p class="text-gray-400 mb-4 leading-relaxed">AI chat workspace with a code editor, live preview pane and an admin dashboard, multi-model routing.</p>
                     <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-gray-400">AI Chat</span>
-                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-gray-400">Code Editor</span>
-                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-gray-400">Multi-Model</span>
+                        <span class="glass-tag">AI Chat</span>
+                        <span class="glass-tag">Code Editor</span>
+                        <span class="glass-tag">Multi-Model</span>
                     </div>
                 </a>
-                <a href="https://github.com/Neaterry6/whatapp-ai" target="_blank" rel="noopener" class="project-card rounded-2xl p-6 card-hover block">
+                <a href="https://github.com/Neaterry6/whatapp-ai" target="_blank" rel="noopener" class="glass-card p-6 card-hover block">
                     <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center text-xl flex-none">&#128172;</div>
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-none" style="background: rgba(255,255,255,0.08); border: 1px solid var(--glass-line)">
+                            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+                        </div>
                         <div class="min-w-0">
                             <h3 class="font-bold text-white text-lg leading-tight">whatapp-ai</h3>
                             <p class="text-sm text-gray-500">JavaScript • WhatsApp AI</p>
@@ -596,14 +871,16 @@
                     </div>
                     <p class="text-gray-400 mb-4 leading-relaxed">WhatsApp AI assistant with tool calling, media handling and conversation memory.</p>
                     <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-gray-400">Tool Calling</span>
-                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-gray-400">Memory</span>
-                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-gray-400">Media</span>
+                        <span class="glass-tag">Tool Calling</span>
+                        <span class="glass-tag">Memory</span>
+                        <span class="glass-tag">Media</span>
                     </div>
                 </a>
-                <a href="https://github.com/Neaterry6/neon-breakout" target="_blank" rel="noopener" class="project-card rounded-2xl p-6 card-hover block">
+                <a href="https://github.com/Neaterry6/neon-breakout" target="_blank" rel="noopener" class="glass-card p-6 card-hover block">
                     <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-fuchsia-400 to-purple-600 flex items-center justify-center text-xl flex-none">&#127918;</div>
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-none" style="background: rgba(255,255,255,0.08); border: 1px solid var(--glass-line)">
+                            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 4v16M18 4v16M6 9h12M6 15h12M14 12h4"/></svg>
+                        </div>
                         <div class="min-w-0">
                             <h3 class="font-bold text-white text-lg leading-tight">neon-breakout</h3>
                             <p class="text-sm text-gray-500">HTML • Canvas Game</p>
@@ -611,28 +888,32 @@
                     </div>
                     <p class="text-gray-400 mb-4 leading-relaxed">Neon arcade breakout in a single dependency-free HTML file, with a regression test suite.</p>
                     <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-gray-400">Canvas</span>
-                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-gray-400">Zero Deps</span>
-                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-gray-400">Tested</span>
+                        <span class="glass-tag">Canvas</span>
+                        <span class="glass-tag">Zero Deps</span>
+                        <span class="glass-tag">Tested</span>
                     </div>
                 </a>
-                <a href="https://github.com/Neaterry6/jespire-stories" target="_blank" rel="noopener" class="project-card rounded-2xl p-6 card-hover block">
+                <a href="https://github.com/Neaterry6/jespire-stories" target="_blank" rel="noopener" class="glass-card p-6 card-hover block">
                     <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-400 to-indigo-600 flex items-center justify-center text-xl flex-none">&#9997;&#65039;</div>
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-none" style="background: rgba(255,255,255,0.08); border: 1px solid var(--glass-line)">
+                            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        </div>
                         <div class="min-w-0">
                             <h3 class="font-bold text-white text-lg leading-tight">jespire-stories</h3>
                             <p class="text-sm text-gray-500">TypeScript • Next.js 14</p>
                         </div>
                     </div>
-                    <p class="text-gray-400 mb-4 leading-relaxed">Writer platform on Next.js and Firebase — drafts, publishing and reader feeds.</p>
+                    <p class="text-gray-400 mb-4 leading-relaxed">Writer platform on Next.js and Firebase, drafts, publishing and reader feeds.</p>
                     <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-gray-400">Next.js 14</span>
-                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-gray-400">Firebase</span>
+                        <span class="glass-tag">Next.js 14</span>
+                        <span class="glass-tag">Firebase</span>
                     </div>
                 </a>
-                <a href="https://github.com/Neaterry6/broken-anime-demo" target="_blank" rel="noopener" class="project-card rounded-2xl p-6 card-hover block">
+                <a href="https://github.com/Neaterry6/broken-anime-demo" target="_blank" rel="noopener" class="glass-card p-6 card-hover block">
                     <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center text-xl flex-none">&#127912;</div>
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-none" style="background: rgba(255,255,255,0.08); border: 1px solid var(--glass-line)">
+                            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h18v16H3zM3 9h18M3 14h18"/></svg>
+                        </div>
                         <div class="min-w-0">
                             <h3 class="font-bold text-white text-lg leading-tight">broken-anime-demo</h3>
                             <p class="text-sm text-gray-500">HTML • Live Demo</p>
@@ -712,153 +993,21 @@
             <p class="text-center text-gray-500 mb-14 max-w-2xl mx-auto">
                 Live screenshots of the platforms and products behind the packages. Click any one to open the real thing.
             </p>
-            <div class="grid md:grid-cols-2 gap-6">
-                <a href="https://snippetlab-neaterry6s-projects.vercel.app" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group">
-                    <div class="shot-frame overflow-hidden">
-                        <img src="assets/shots/snippetlab.jpg" alt="SnippetLab — live site screenshot"
-                             loading="lazy" decoding="async" width="1280" height="660">
-                    </div>
-                    <div class="p-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <h3 class="font-bold text-white text-base leading-tight">SnippetLab</h3>
-                            <span class="text-xs text-cyan-400 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mt-1 leading-relaxed">Community code shelf — realtime chatroom, saved snippets, comments, Cmd-K palette.</p>
-                    </div>
-                </a>
-                <a href="https://snippetlab-neaterry6s-projects.vercel.app" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group">
-                    <div class="shot-frame overflow-hidden">
-                        <img src="assets/shots/snippetlab-chat.jpg" alt="SnippetLab · chatroom — live site screenshot"
-                             loading="lazy" decoding="async" width="1280" height="660">
-                    </div>
-                    <div class="p-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <h3 class="font-bold text-white text-base leading-tight">SnippetLab · chatroom</h3>
-                            <span class="text-xs text-cyan-400 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mt-1 leading-relaxed">Voice notes, threaded replies and emoji reactions on Supabase Realtime.</p>
-                    </div>
-                </a>
-                <a href="https://broken-agent.vercel.app" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group">
-                    <div class="shot-frame overflow-hidden">
-                        <img src="assets/shots/broken-agent.jpg" alt="Broken-agent — live site screenshot"
-                             loading="lazy" decoding="async" width="1280" height="660">
-                    </div>
-                    <div class="p-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <h3 class="font-bold text-white text-base leading-tight">Broken-agent</h3>
-                            <span class="text-xs text-cyan-400 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mt-1 leading-relaxed">AI workspace: chat, code editor, live preview and an admin dashboard.</p>
-                    </div>
-                </a>
-                <a href="https://streamme-chatroom-id.vercel.app" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group">
-                    <div class="shot-frame overflow-hidden">
-                        <img src="assets/shots/streamme.jpg" alt="StreamMe — live site screenshot"
-                             loading="lazy" decoding="async" width="1280" height="660">
-                    </div>
-                    <div class="p-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <h3 class="font-bold text-white text-base leading-tight">StreamMe</h3>
-                            <span class="text-xs text-cyan-400 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mt-1 leading-relaxed">Streaming site with a live chatroom.</p>
-                    </div>
-                </a>
-                <a href="https://glamour.vercel.app" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group">
-                    <div class="shot-frame overflow-hidden">
-                        <img src="assets/shots/glamour.jpg" alt="Glamour Africa — live site screenshot"
-                             loading="lazy" decoding="async" width="1280" height="660">
-                    </div>
-                    <div class="p-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <h3 class="font-bold text-white text-base leading-tight">Glamour Africa</h3>
-                            <span class="text-xs text-cyan-400 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mt-1 leading-relaxed">Fashion and beauty site built for the African market.</p>
-                    </div>
-                </a>
-                <a href="https://bakes-fries-and-co.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group">
-                    <div class="shot-frame overflow-hidden">
-                        <img src="assets/shots/bakes-fries.jpg" alt="DIRE'S Bakes & Fries — live site screenshot"
-                             loading="lazy" decoding="async" width="1280" height="660">
-                    </div>
-                    <div class="p-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <h3 class="font-bold text-white text-base leading-tight">DIRE'S Bakes &amp; Fries</h3>
-                            <span class="text-xs text-cyan-400 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mt-1 leading-relaxed">Bakery storefront — cakes, small chops and event decorations, with a catalogue and ordering flow.</p>
-                    </div>
-                </a>
-                <a href="https://brokenvznportfolio.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group">
-                    <div class="shot-frame overflow-hidden">
-                        <img src="assets/shots/brokenvzn-portfolio.jpg" alt="BROKENVZN portfolio — live site screenshot"
-                             loading="lazy" decoding="async" width="1280" height="660">
-                    </div>
-                    <div class="p-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <h3 class="font-bold text-white text-base leading-tight">BROKENVZN Portfolio</h3>
-                            <span class="text-xs text-cyan-400 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mt-1 leading-relaxed">An earlier portfolio build — full-stack developer and AI engineer showcase.</p>
-                    </div>
-                </a>
-                <a href="https://anon-vzn.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group">
-                    <div class="shot-frame overflow-hidden">
-                        <img src="assets/shots/anon-vzn.jpg" alt="Anon VZN — live site screenshot"
-                             loading="lazy" decoding="async" width="1280" height="660">
-                    </div>
-                    <div class="p-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <h3 class="font-bold text-white text-base leading-tight">Anon VZN</h3>
-                            <span class="text-xs text-cyan-400 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mt-1 leading-relaxed">Anonymous messaging front end — clean, minimal, built for quick drop-and-go notes.</p>
-                    </div>
-                </a>
-                <a href="https://stickers-delta-one.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group">
-                    <div class="shot-frame overflow-hidden">
-                        <img src="assets/shots/stickers.jpg" alt="Spyro Sticker Store — live site screenshot"
-                             loading="lazy" decoding="async" width="1280" height="660">
-                    </div>
-                    <div class="p-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <h3 class="font-bold text-white text-base leading-tight">Spyro Sticker Store</h3>
-                            <span class="text-xs text-cyan-400 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mt-1 leading-relaxed">Sticker pack store for SpyroChat — browsable packs with a download flow.</p>
-                    </div>
-                </a>
-                <a href="https://jespire-stories-ssl1.vercel.app/feed" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group">
-                    <div class="shot-frame overflow-hidden">
-                        <img src="assets/shots/jespire-feed.jpg" alt="Jespire Stories feed — live site screenshot"
-                             loading="lazy" decoding="async" width="1280" height="660">
-                    </div>
-                    <div class="p-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <h3 class="font-bold text-white text-base leading-tight">Jespire Stories · feed</h3>
-                            <span class="text-xs text-cyan-400 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mt-1 leading-relaxed">The reader feed — published stories, bylines and reading flow on Next.js and Firebase.</p>
-                    </div>
-                </a>
-                <a href="https://hi-photos-chi.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group">
-                    <div class="shot-frame overflow-hidden">
-                        <img src="assets/shots/hi-photos.jpg" alt="Hi Photos — live site screenshot"
-                             loading="lazy" decoding="async" width="1280" height="660">
-                    </div>
-                    <div class="p-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <h3 class="font-bold text-white text-base leading-tight">Hi Photos</h3>
-                            <span class="text-xs text-cyan-400 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mt-1 leading-relaxed">Pinterest-style image discovery — masonry feed, vibe filters, reels, DMs and an AI search layer.</p>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
+            <div class="grid md:grid-cols-2 gap-6"><a href="https://snippetlab-delta.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group"><div class="shot-frame overflow-hidden"><img src="assets/shots/snippetlab.jpg" alt="SnippetLab — live site screenshot" loading="lazy" decoding="async" width="1280" height="660"></div><div class="p-4"><div class="flex items-center justify-between gap-3"><h3 class="font-bold text-white text-base leading-tight">SnippetLab</h3><span class="text-xs text-white/60 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span></div><p class="text-gray-400 text-sm mt-1 leading-relaxed">Community code shelf — realtime chatroom, saved snippets, comments and a Cmd-K palette.</p></div></a>
+                <a href="https://bettyglow-plug.vercel.app/#/shop" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group"><div class="shot-frame overflow-hidden"><img src="assets/shots/bettyglow.jpg" alt="BettyGlow Plug — live site screenshot" loading="lazy" decoding="async" width="1280" height="660"></div><div class="p-4"><div class="flex items-center justify-between gap-3"><h3 class="font-bold text-white text-base leading-tight">BettyGlow Plug</h3><span class="text-xs text-white/60 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span></div><p class="text-gray-400 text-sm mt-1 leading-relaxed">Beauty and skincare storefront — catalogue, product detail pages and a checkout flow.</p></div></a>
+                <a href="https://anon-v2-indol.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group"><div class="shot-frame overflow-hidden"><img src="assets/shots/anon-v2.jpg" alt="Anon V2 — live site screenshot" loading="lazy" decoding="async" width="1280" height="660"></div><div class="p-4"><div class="flex items-center justify-between gap-3"><h3 class="font-bold text-white text-base leading-tight">Anon V2</h3><span class="text-xs text-white/60 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span></div><p class="text-gray-400 text-sm mt-1 leading-relaxed">Anonymous messaging front end — clean, minimal, built for quick drop-and-go notes.</p></div></a>
+                <a href="https://craftman-studio.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group"><div class="shot-frame overflow-hidden"><img src="assets/shots/craftman.jpg" alt="Craftman Studio — live site screenshot" loading="lazy" decoding="async" width="1280" height="660"></div><div class="p-4"><div class="flex items-center justify-between gap-3"><h3 class="font-bold text-white text-base leading-tight">Craftman Studio</h3><span class="text-xs text-white/60 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span></div><p class="text-gray-400 text-sm mt-1 leading-relaxed">Studio platform build — project showcases and creative tooling.</p></div></a>
+                <a href="https://velune-fragrance.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group"><div class="shot-frame overflow-hidden"><img src="assets/shots/velune.jpg" alt="Velune Fragrance — live site screenshot" loading="lazy" decoding="async" width="1280" height="660"></div><div class="p-4"><div class="flex items-center justify-between gap-3"><h3 class="font-bold text-white text-base leading-tight">Velune Fragrance</h3><span class="text-xs text-white/60 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span></div><p class="text-gray-400 text-sm mt-1 leading-relaxed">Fragrance house site — collection pages and product detail.</p></div></a>
+                <a href="https://bank-amber-two.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group"><div class="shot-frame overflow-hidden"><img src="assets/shots/bank-amber.jpg" alt="Bank Amber — live site screenshot" loading="lazy" decoding="async" width="1280" height="660"></div><div class="p-4"><div class="flex items-center justify-between gap-3"><h3 class="font-bold text-white text-base leading-tight">Bank Amber</h3><span class="text-xs text-white/60 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span></div><p class="text-gray-400 text-sm mt-1 leading-relaxed">Banking and fintech front end — account and transaction views.</p></div></a>
+                <a href="https://agent-seven-iota.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group"><div class="shot-frame overflow-hidden"><img src="assets/shots/agent-seven.jpg" alt="Agent Seven — live site screenshot" loading="lazy" decoding="async" width="1280" height="660"></div><div class="p-4"><div class="flex items-center justify-between gap-3"><h3 class="font-bold text-white text-base leading-tight">Agent Seven</h3><span class="text-xs text-white/60 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span></div><p class="text-gray-400 text-sm mt-1 leading-relaxed">AI agent workspace — chat, tooling and live output panels.</p></div></a>
+                <a href="https://broken-nodejs-apis.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group"><div class="shot-frame overflow-hidden"><img src="assets/shots/broken-apis.jpg" alt="Broken Node.js APIs — live site screenshot" loading="lazy" decoding="async" width="1280" height="660"></div><div class="p-4"><div class="flex items-center justify-between gap-3"><h3 class="font-bold text-white text-base leading-tight">Broken Node.js APIs</h3><span class="text-xs text-white/60 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span></div><p class="text-gray-400 text-sm mt-1 leading-relaxed">Node.js API collection — streaming endpoints, document services and utilities.</p></div></a>
+                <a href="https://hi-photos-chi.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group"><div class="shot-frame overflow-hidden"><img src="assets/shots/hi-photos.jpg" alt="Hi Photos — live site screenshot" loading="lazy" decoding="async" width="1280" height="660"></div><div class="p-4"><div class="flex items-center justify-between gap-3"><h3 class="font-bold text-white text-base leading-tight">Hi Photos</h3><span class="text-xs text-white/60 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span></div><p class="text-gray-400 text-sm mt-1 leading-relaxed">Pinterest-style image discovery — masonry feed, vibe filters, reels, DMs and an AI search layer.</p></div></a>
+                <a href="https://bakes-fries-and-co.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group"><div class="shot-frame overflow-hidden"><img src="assets/shots/bakes-fries.jpg" alt="Bakes, Fries & Co — live site screenshot" loading="lazy" decoding="async" width="1280" height="660"></div><div class="p-4"><div class="flex items-center justify-between gap-3"><h3 class="font-bold text-white text-base leading-tight">Bakes, Fries & Co</h3><span class="text-xs text-white/60 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span></div><p class="text-gray-400 text-sm mt-1 leading-relaxed">Bakery storefront — cakes, small chops and event decorations, with a catalogue and ordering flow.</p></div></a>
+                <a href="https://stickers-delta-one.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group"><div class="shot-frame overflow-hidden"><img src="assets/shots/stickers.jpg" alt="Stickers — live site screenshot" loading="lazy" decoding="async" width="1280" height="660"></div><div class="p-4"><div class="flex items-center justify-between gap-3"><h3 class="font-bold text-white text-base leading-tight">Stickers</h3><span class="text-xs text-white/60 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span></div><p class="text-gray-400 text-sm mt-1 leading-relaxed">Sticker pack store — browsable packs with a download flow.</p></div></a>
+                <a href="https://ani-otakuverse.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group"><div class="shot-frame overflow-hidden"><img src="assets/shots/ani-otakuverse.jpg" alt="Ani Otakuverse — live site screenshot" loading="lazy" decoding="async" width="1280" height="660"></div><div class="p-4"><div class="flex items-center justify-between gap-3"><h3 class="font-bold text-white text-base leading-tight">Ani Otakuverse</h3><span class="text-xs text-white/60 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span></div><p class="text-gray-400 text-sm mt-1 leading-relaxed">Anime and otaku community platform — browsing and discovery.</p></div></a>
+                <a href="https://jespire-stories.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group"><div class="shot-frame overflow-hidden"><img src="assets/shots/jespire.jpg" alt="Jespire Stories — live site screenshot" loading="lazy" decoding="async" width="1280" height="660"></div><div class="p-4"><div class="flex items-center justify-between gap-3"><h3 class="font-bold text-white text-base leading-tight">Jespire Stories</h3><span class="text-xs text-white/60 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span></div><p class="text-gray-400 text-sm mt-1 leading-relaxed">Story reader — published stories, bylines and reading flow on Next.js and Firebase.</p></div></a>
+                <a href="https://brokenvznportfolio.vercel.app/" target="_blank" rel="noopener" class="shot-card rounded-2xl overflow-hidden card-hover block group"><div class="shot-frame overflow-hidden"><img src="assets/shots/brokenvzn-portfolio.jpg" alt="BROKENVZN Portfolio — live site screenshot" loading="lazy" decoding="async" width="1280" height="660"></div><div class="p-4"><div class="flex items-center justify-between gap-3"><h3 class="font-bold text-white text-base leading-tight">BROKENVZN Portfolio</h3><span class="text-xs text-white/60 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Visit &rarr;</span></div><p class="text-gray-400 text-sm mt-1 leading-relaxed">Portfolio build — full-stack developer and AI engineer showcase.</p></div></a></div>
+            </section>
 
     <!-- Skills -->
     <section id="skills" class="py-20 px-6">

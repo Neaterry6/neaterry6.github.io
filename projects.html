@@ -26,7 +26,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/pages.css?v=8e4bc90d">
+    <link rel="stylesheet" href="/assets/pages.css?v=glassbw">
+    <link rel="stylesheet" href="/assets/mobile-nav.css?v=2">
+    <script defer src="/assets/mobile-nav.js?v=2"></script>
 </head>
 <body>
     <div class="bg-grid"></div>
@@ -46,6 +48,7 @@
         <a href="/uses.html">Uses</a>
         <a href="/now.html">Now</a>
         <a href="/guestbook.html">Guestbook</a>
+                <a href="/resume.html">Resume</a>
                 <a href="https://github.com/Neaterry6" target="_blank" rel="noopener" class="nav-cta">GitHub</a>
             </div>
         </div>
@@ -110,115 +113,161 @@
             </a>
         </div>
 
-        <h2>Platforms &amp; products</h2>
+        <h2>Live apps &amp; products</h2>
         <div class="grid grid-2">
+            <a class="card card-shot" href="https://snippetlab-delta.vercel.app/" target="_blank" rel="noopener">
+                <div class="shot-frame overflow-hidden">
+                    <img src="assets/shots/snippetlab.jpg" alt="SnippetLab — live app screenshot" loading="lazy" decoding="async" width="1280" height="660">
+                </div>
+                <div class="card-top">
+                    <h3>SnippetLab</h3>
+                    <span class="badge">Code Shelf</span>
+                </div>
+                <p>Community code shelf — realtime chatroom, saved snippets, comments and a Cmd-K palette.</p>
+                <div class="tags"><span class="tag">React</span><span class="tag">Realtime</span></div>
+            </a>
+            <a class="card card-shot" href="https://bettyglow-plug.vercel.app/#/shop" target="_blank" rel="noopener">
+                <div class="shot-frame overflow-hidden">
+                    <img src="assets/shots/bettyglow.jpg" alt="BettyGlow Plug — live app screenshot" loading="lazy" decoding="async" width="1280" height="660">
+                </div>
+                <div class="card-top">
+                    <h3>BettyGlow Plug</h3>
+                    <span class="badge">E-commerce</span>
+                </div>
+                <p>Beauty and skincare storefront — catalogue, product detail pages and a checkout flow.</p>
+                <div class="tags"><span class="tag">Storefront</span><span class="tag">Checkout</span></div>
+            </a>
+            <a class="card card-shot" href="https://anon-v2-indol.vercel.app/" target="_blank" rel="noopener">
+                <div class="shot-frame overflow-hidden">
+                    <img src="assets/shots/anon-v2.jpg" alt="Anon V2 — live app screenshot" loading="lazy" decoding="async" width="1280" height="660">
+                </div>
+                <div class="card-top">
+                    <h3>Anon V2</h3>
+                    <span class="badge">Social</span>
+                </div>
+                <p>Anonymous messaging front end — clean, minimal, built for quick drop-and-go notes.</p>
+                <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span></div>
+            </a>
+            <a class="card card-shot" href="https://craftman-studio.vercel.app/" target="_blank" rel="noopener">
+                <div class="shot-frame overflow-hidden">
+                    <img src="assets/shots/craftman.jpg" alt="Craftman Studio — live app screenshot" loading="lazy" decoding="async" width="1280" height="660">
+                </div>
+                <div class="card-top">
+                    <h3>Craftman Studio</h3>
+                    <span class="badge">Creative</span>
+                </div>
+                <p>Studio platform build — project showcases and creative tooling.</p>
+                <div class="tags"><span class="tag">Portfolio</span><span class="tag">Tooling</span></div>
+            </a>
+            <a class="card card-shot" href="https://velune-fragrance.vercel.app/" target="_blank" rel="noopener">
+                <div class="shot-frame overflow-hidden">
+                    <img src="assets/shots/velune.jpg" alt="Velune Fragrance — live app screenshot" loading="lazy" decoding="async" width="1280" height="660">
+                </div>
+                <div class="card-top">
+                    <h3>Velune Fragrance</h3>
+                    <span class="badge">E-commerce</span>
+                </div>
+                <p>Fragrance house site — collection pages and product detail.</p>
+                <div class="tags"><span class="tag">Storefront</span></div>
+            </a>
+            <a class="card card-shot" href="https://bank-amber-two.vercel.app/" target="_blank" rel="noopener">
+                <div class="shot-frame overflow-hidden">
+                    <img src="assets/shots/bank-amber.jpg" alt="Bank Amber — live app screenshot" loading="lazy" decoding="async" width="1280" height="660">
+                </div>
+                <div class="card-top">
+                    <h3>Bank Amber</h3>
+                    <span class="badge">Fintech</span>
+                </div>
+                <p>Banking and fintech front end — account and transaction views.</p>
+                <div class="tags"><span class="tag">Fintech</span><span class="tag">Dashboard</span></div>
+            </a>
+            <a class="card card-shot" href="https://agent-seven-iota.vercel.app/" target="_blank" rel="noopener">
+                <div class="shot-frame overflow-hidden">
+                    <img src="assets/shots/agent-seven.jpg" alt="Agent Seven — live app screenshot" loading="lazy" decoding="async" width="1280" height="660">
+                </div>
+                <div class="card-top">
+                    <h3>Agent Seven</h3>
+                    <span class="badge">AI Agent</span>
+                </div>
+                <p>AI agent workspace — chat, tooling and live output panels.</p>
+                <div class="tags"><span class="tag">AI</span><span class="tag">Workspace</span></div>
+            </a>
+            <a class="card card-shot" href="https://broken-nodejs-apis.vercel.app/" target="_blank" rel="noopener">
+                <div class="shot-frame overflow-hidden">
+                    <img src="assets/shots/broken-apis.jpg" alt="Broken Node.js APIs — live app screenshot" loading="lazy" decoding="async" width="1280" height="660">
+                </div>
+                <div class="card-top">
+                    <h3>Broken Node.js APIs</h3>
+                    <span class="badge">Backend</span>
+                </div>
+                <p>Node.js API collection — streaming endpoints, document services and utilities.</p>
+                <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span></div>
+            </a>
             <a class="card card-shot" href="https://hi-photos-chi.vercel.app/" target="_blank" rel="noopener">
                 <div class="shot-frame overflow-hidden">
-                    <img src="assets/shots/hi-photos.jpg" alt="Hi Photos — app screenshot"
-                         loading="lazy" decoding="async" width="1280" height="660">
+                    <img src="assets/shots/hi-photos.jpg" alt="Hi Photos — live app screenshot" loading="lazy" decoding="async" width="1280" height="660">
                 </div>
                 <div class="card-top">
                     <h3>Hi Photos</h3>
                     <span class="badge">AI · Image Discovery</span>
                 </div>
-                <p>Pinterest-inspired image platform with AI-powered search and chat. Masonry feed, vibe filters, reels, DMs. Built with React, Node.js, Express and Firebase.</p>
+                <p>Pinterest-style image discovery — masonry feed, vibe filters, reels, DMs and an AI search layer.</p>
                 <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Firebase</span><span class="tag">AI</span></div>
             </a>
-            <a class="card" href="https://neaterry6.github.io/BROKEN-Movies/" target="_blank" rel="noopener">
-                <div class="card-top">
-                    <h3>BROKEN Movies</h3>
-                    <span class="badge">Streaming</span>
+            <a class="card card-shot" href="https://bakes-fries-and-co.vercel.app/" target="_blank" rel="noopener">
+                <div class="shot-frame overflow-hidden">
+                    <img src="assets/shots/bakes-fries.jpg" alt="Bakes, Fries &amp; Co — live app screenshot" loading="lazy" decoding="async" width="1280" height="660">
                 </div>
-                <p>Netflix-style platform with real playable movies, TV series, anime, Nollywood, BL and K-Dramas. My List, watch history, quality selector.</p>
-                <div class="tags"><span class="tag">JavaScript</span><span class="tag">HLS.js</span><span class="tag">REST API</span></div>
+                <div class="card-top">
+                    <h3>Bakes, Fries &amp; Co</h3>
+                    <span class="badge">Food</span>
+                </div>
+                <p>Bakery storefront — cakes, small chops and event decorations, with a catalogue and ordering flow.</p>
+                <div class="tags"><span class="tag">Storefront</span><span class="tag">Ordering</span></div>
             </a>
-            <a class="card" href="https://flixmovies-production.up.railway.app/" target="_blank" rel="noopener">
-                <div class="card-top">
-                    <h3>flixmovies</h3>
-                    <span class="badge">Streaming</span>
+            <a class="card card-shot" href="https://stickers-delta-one.vercel.app/" target="_blank" rel="noopener">
+                <div class="shot-frame overflow-hidden">
+                    <img src="assets/shots/stickers.jpg" alt="Stickers — live app screenshot" loading="lazy" decoding="async" width="1280" height="660">
                 </div>
-                <p>Modern movie discovery platform with a clean responsive interface. TMDB-backed with direct stream links.</p>
-                <div class="tags"><span class="tag">React</span><span class="tag">TMDB API</span></div>
+                <div class="card-top">
+                    <h3>Stickers</h3>
+                    <span class="badge">Digital Goods</span>
+                </div>
+                <p>Sticker pack store — browsable packs with a download flow.</p>
+                <div class="tags"><span class="tag">Storefront</span></div>
             </a>
-            <a class="card" href="https://brokenvzn-ai.vercel.app" target="_blank" rel="noopener">
-                <div class="card-top">
-                    <h3>Brokenvzn AI</h3>
-                    <span class="badge">AI Assistant</span>
+            <a class="card card-shot" href="https://ani-otakuverse.vercel.app/" target="_blank" rel="noopener">
+                <div class="shot-frame overflow-hidden">
+                    <img src="assets/shots/ani-otakuverse.jpg" alt="Ani Otakuverse — live app screenshot" loading="lazy" decoding="async" width="1280" height="660">
                 </div>
-                <p>Intelligent conversational AI with memory, tool calling and grounded knowledge base. Answers from facts, never invents.</p>
-                <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">LLM</span></div>
+                <div class="card-top">
+                    <h3>Ani Otakuverse</h3>
+                    <span class="badge">Community</span>
+                </div>
+                <p>Anime and otaku community platform — browsing and discovery.</p>
+                <div class="tags"><span class="tag">Community</span></div>
             </a>
-            <a class="card" href="https://codexagent-production.up.railway.app/" target="_blank" rel="noopener">
-                <div class="card-top">
-                    <h3>Codex Agent</h3>
-                    <span class="badge">AI Coding</span>
+            <a class="card card-shot" href="https://jespire-stories.vercel.app/" target="_blank" rel="noopener">
+                <div class="shot-frame overflow-hidden">
+                    <img src="assets/shots/jespire.jpg" alt="Jespire Stories — live app screenshot" loading="lazy" decoding="async" width="1280" height="660">
                 </div>
-                <p>AI coding assistant that helps developers write, understand and improve code. Gemini-powered.</p>
-                <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Gemini</span></div>
+                <div class="card-top">
+                    <h3>Jespire Stories</h3>
+                    <span class="badge">Writing</span>
+                </div>
+                <p>Story reader — published stories, bylines and reading flow on Next.js and Firebase.</p>
+                <div class="tags"><span class="tag">Next.js</span><span class="tag">Firebase</span></div>
             </a>
-            <a class="card" href="https://phoenix-learn-code.vercel.app/" target="_blank" rel="noopener">
-                <div class="card-top">
-                    <h3>Phoenix Learn Code</h3>
-                    <span class="badge">Education</span>
+            <a class="card card-shot" href="https://brokenvznportfolio.vercel.app/" target="_blank" rel="noopener">
+                <div class="shot-frame overflow-hidden">
+                    <img src="assets/shots/brokenvzn-portfolio.jpg" alt="BROKENVZN Portfolio — live app screenshot" loading="lazy" decoding="async" width="1280" height="660">
                 </div>
-                <p>Interactive coding education platform for learning programming with modern UI and hands-on exercises.</p>
-                <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span></div>
-            </a>
-            <a class="card" href="https://my-story-writer-ai.vercel.app/" target="_blank" rel="noopener">
                 <div class="card-top">
-                    <h3>Story Writer AI</h3>
-                    <span class="badge">Creative Writing</span>
+                    <h3>BROKENVZN Portfolio</h3>
+                    <span class="badge">Portfolio</span>
                 </div>
-                <p>Generate stories and creative writing with Artificial Intelligence. Multi-genre support.</p>
-                <div class="tags"><span class="tag">React</span><span class="tag">AI</span></div>
-            </a>
-            <a class="card" href="https://glamour-net.vercel.app/" target="_blank" rel="noopener">
-                <div class="card-top">
-                    <h3>Glamour</h3>
-                    <span class="badge">Fashion & Beauty</span>
-                </div>
-                <p>Elegant beauty and fashion website built with a modern design system.</p>
-                <div class="tags"><span class="tag">React</span><span class="tag">Tailwind CSS</span></div>
-            </a>
-            <a class="card" href="https://api.brokenvzn.de5.net/" target="_blank" rel="noopener">
-                <div class="card-top">
-                    <h3>BROKEN API</h3>
-                    <span class="badge">Backend</span>
-                </div>
-                <p>Massive multi-purpose REST API: movie/anime streaming, social video, AI, trading, temp mail, GIFs, analytics, 600+ endpoints.</p>
-                <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Docker</span></div>
-            </a>
-            <a class="card" href="https://github.com/Neaterry6/trading-bot" target="_blank" rel="noopener">
-                <div class="card-top">
-                    <h3>Trading Bot</h3>
-                    <span class="badge">Finance</span>
-                </div>
-                <p>Multi-strategy trading bot with real market data, RSI/MA/MACD strategies, backtesting, paper trading and Telegram alerts.</p>
-                <div class="tags"><span class="tag">Node.js</span><span class="tag">Binance</span><span class="tag">Yahoo Finance</span></div>
-            </a>
-            <a class="card" href="https://github.com/Neaterry6/Amazing-Botv2" target="_blank" rel="noopener">
-                <div class="card-top">
-                    <h3>Amazing Bot</h3>
-                    <span class="badge">WhatsApp</span>
-                </div>
-                <p>Powerful multi-device WhatsApp bot with 600+ commands: AI chat, image reactions, downloads, sports, games.</p>
-                <div class="tags"><span class="tag">WhatsApp</span><span class="tag">Baileys</span><span class="tag">Node.js</span></div>
-            </a>
-            <a class="card" href="https://github.com/Neaterry6" target="_blank" rel="noopener">
-                <div class="card-top">
-                    <h3>Trust Lab API</h3>
-                    <span class="badge">Backend</span>
-                </div>
-                <p>Movie + live sports API platform with 80+ endpoints, React docs playground frontend and admin panel.</p>
-                <div class="tags"><span class="tag">Express</span><span class="tag">React</span><span class="tag">Vite</span></div>
-            </a>
-            <a class="card" href="https://anon-v2-indol.vercel.app/" target="_blank" rel="noopener">
-                <div class="card-top">
-                    <h3>Anon</h3>
-                    <span class="badge">Social</span>
-                </div>
-                <p>Anonymous social platform focused on anonymous messages, social posting and community-style interactions.</p>
-                <div class="tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">TypeScript</span></div>
+                <p>Portfolio build — full-stack developer and AI engineer showcase.</p>
+                <div class="tags"><span class="tag">Full Stack</span></div>
             </a>
         </div>
     </main>
@@ -229,7 +278,5 @@
         <a href="/blog.html">Blog</a> &middot;
         <a href="https://github.com/Neaterry6" target="_blank" rel="noopener">GitHub</a>
     </footer>
-    <link rel="stylesheet" href="/assets/mobile-nav.css?v=2">
-    <script defer src="/assets/mobile-nav.js?v=2"></script>
 </body>
 </html>

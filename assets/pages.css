@@ -1,65 +1,67 @@
 /* ==========================================================================
-   Shared shell for the secondary pages: Projects, Uses, Now, Guestbook.
+   Shared shell for the secondary pages: Projects, Uses, Now, Guestbook,
+   Anime, Games, Blog, Resume, 404.
 
-   These four are the same page shape — a header, a column of content, a
-   footer — so the chrome lives here once rather than being copied into four
-   HTML files that then drift apart.
+   Monochrome glass on deep black — the same treatment as index.html. The
+   cyan/purple accents are gone; only the screenshots carry colour.
    ========================================================================== */
 
-* { scrollbar-width: thin; scrollbar-color: #30363d transparent; }
+* { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.18) transparent; }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.32); }
 
 :root {
-  --bg: #050508;
-  --text: #c9d1d9;
-  --card: rgba(15, 15, 24, 0.6);
-  --border: rgba(255, 255, 255, 0.06);
-  --cyan: #00f5d4;
-  --purple: #9d4edd;
+  --bg: #000000;
+  --ink: #f5f5f7;
+  --ink-dim: rgba(255,255,255,0.62);
+  --ink-faint: rgba(255,255,255,0.38);
+  --glass: rgba(255,255,255,0.045);
+  --glass-strong: rgba(255,255,255,0.085);
+  --glass-line: rgba(255,255,255,0.09);
+  --glass-line-hi: rgba(255,255,255,0.22);
 }
-.light {
-  --bg: #f6f8fa;
-  --text: #1f2328;
-  --card: rgba(255, 255, 255, 0.9);
-  --border: rgba(0, 0, 0, 0.08);
-  --cyan: #0a6f66;
-}
+
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
+  background:
+    radial-gradient(1100px 520px at 15% -5%, rgba(255,255,255,0.05), transparent 60%),
+    radial-gradient(900px 460px at 88% 14%, rgba(255,255,255,0.035), transparent 60%),
+    var(--bg);
+  color: var(--ink);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   line-height: 1.6;
-  transition: background 0.3s, color 0.3s;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 .bg-grid {
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background-image:
-    linear-gradient(rgba(0, 245, 212, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 245, 212, 0.03) 1px, transparent 1px);
-  background-size: 50px 50px;
+    linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 95% 75% at 50% 0%, black 25%, transparent 90%);
+  mask-image: radial-gradient(ellipse 95% 75% at 50% 0%, black 25%, transparent 90%);
 }
-.light .bg-grid { opacity: 0.4; }
 
 /* ------------------------------------------------------------------- nav */
 
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-  background: rgba(5, 5, 8, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border-bottom: 1px solid var(--glass-line);
 }
-.light .nav { background: rgba(246, 248, 250, 0.85); }
 
 .nav-inner {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 20px;
   height: 64px;
   display: flex;
   align-items: center;
@@ -71,119 +73,139 @@ body {
   display: flex; align-items: center; gap: 10px;
   text-decoration: none; color: inherit;
 }
-.brand img { width: 30px; height: 30px; }
-.brand span { font-weight: 700; color: #fff; font-size: 15px; }
-.light .brand span { color: #111; }
+.brand img { width: 34px; height: 34px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.22)); }
+.brand span { font-weight: 700; color: var(--ink); font-size: 16px; letter-spacing: -0.01em; }
 .brand em {
   font-style: normal;
-  background: linear-gradient(135deg, #00f5d4, #00bbf9 50%, #9d4edd);
+  background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.55) 100%);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.nav-links { display: flex; align-items: center; gap: 22px; }
+.nav-links { display: flex; align-items: center; gap: 18px; }
 .nav-links a {
   font-size: 13px; font-weight: 500;
-  color: #8d99ae; text-decoration: none;
+  color: var(--ink-dim); text-decoration: none;
   transition: color 0.2s;
+  white-space: nowrap;
 }
-.nav-links a:hover { color: var(--cyan); }
-.nav-links a.active { color: var(--cyan); }
-.light .nav-links a { color: #5b6672; }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.active { color: var(--ink); }
 
 .nav-cta {
+  display: inline-flex; align-items: center;
   font-size: 13px; font-weight: 500;
-  padding: 8px 16px; border-radius: 10px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text); text-decoration: none;
-  transition: border-color 0.2s, color 0.2s;
+  padding: 8px 16px; border-radius: 999px;
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink); text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
 }
-.nav-cta:hover { border-color: rgba(0, 245, 212, 0.4); color: var(--cyan); }
-
-@media (max-width: 720px) {
-  .nav-links a:not(.active) { display: none; }
-  .nav-links { gap: 12px; }
-}
+.nav-cta:hover { border-color: var(--glass-line-hi); background: var(--glass-strong); }
 
 /* ------------------------------------------------------------------ page */
 
 main {
   max-width: 860px;
   margin: 0 auto;
-  padding: 120px 24px 96px;
+  padding: 128px 24px 96px;
 }
 
 .eyebrow {
+  display: inline-block;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--cyan);
-  margin-bottom: 10px;
+  color: var(--ink-faint);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  margin-bottom: 18px;
 }
 
 h1 {
-  font-size: clamp(28px, 5vw, 40px);
+  font-size: clamp(34px, 6vw, 48px);
   font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: #fff;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
   margin: 0 0 14px;
+  background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.55) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
-.light h1 { color: #111; }
 
 .lede {
   font-size: 16px;
-  color: #8d99ae;
+  color: var(--ink-dim);
   max-width: 620px;
   margin: 0 0 44px;
+  line-height: 1.65;
 }
-.light .lede { color: #5b6672; }
 
 h2 {
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #6b7280;
-  margin: 44px 0 18px;
+  color: var(--ink-faint);
+  margin: 48px 0 18px;
 }
 h2:first-of-type { margin-top: 0; }
 
-/* ----------------------------------------------------------------- cards */
+/* ------------------------------------------------------------- cards */
 
 .card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--glass-strong), var(--glass) 55%);
+  border: 1px solid var(--glass-line);
+  border-radius: 18px;
   padding: 20px;
-  transition: border-color 0.22s, transform 0.22s;
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  transition: border-color 0.22s, transform 0.22s, background 0.22s;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  pointer-events: none;
+  z-index: 1;
 }
 a.card { display: block; text-decoration: none; color: inherit; }
-a.card:hover { border-color: rgba(0, 245, 212, 0.3); transform: translateY(-2px); }
+a.card:hover {
+  border-color: var(--glass-line-hi);
+  transform: translateY(-2px);
+  background: linear-gradient(160deg, rgba(255,255,255,0.11), rgba(255,255,255,0.045) 55%);
+}
 
-.grid { display: grid; gap: 14px; }
-/* start, not stretch: a card carrying a screenshot is taller than its text-only
-   neighbours, and stretching them to match leaves a dead gap under their tags. */
-.grid-2 { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); align-items: start; }
+.grid { display: grid; gap: 16px; }
+/* start, not stretch: a card carrying a screenshot is taller than its
+   text-only neighbours, and stretching them to match leaves a dead gap. */
+.grid-2 { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-items: start; }
 
 .card h3 {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
-  color: #fff;
+  color: var(--ink);
   margin: 0 0 6px;
   line-height: 1.3;
+  letter-spacing: -0.01em;
 }
-.light .card h3 { color: #111; }
 
 .card p {
-  font-size: 13px;
-  color: #8d99ae;
+  font-size: 13.5px;
+  color: var(--ink-dim);
   margin: 0;
   line-height: 1.6;
 }
-.light .card p { color: #5b6672; }
 
 .card-top {
   display: flex;
@@ -196,65 +218,65 @@ a.card:hover { border-color: rgba(0, 245, 212, 0.3); transform: translateY(-2px)
 .badge {
   font-size: 10px;
   font-weight: 600;
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 245, 212, 0.25);
-  background: rgba(0, 245, 212, 0.08);
-  color: var(--cyan);
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.05);
+  color: var(--ink-dim);
   white-space: nowrap;
+  letter-spacing: 0.02em;
 }
 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .tag {
   font-size: 10.5px;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  color: #6b7280;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04);
+  color: var(--ink-dim);
 }
 
 .mono {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: 8px;
   padding: 6px 10px;
-  color: var(--cyan);
+  color: var(--ink-dim);
   display: block;
   margin-top: 12px;
   overflow-x: auto;
   white-space: nowrap;
 }
-.light .mono { background: #eef2f6; }
 
 /* ------------------------------------------------------------- empty/err */
 
 .empty {
   text-align: center;
   padding: 60px 20px;
-  color: #6b7280;
+  color: var(--ink-faint);
 }
-.empty .glyph { font-size: 34px; margin-bottom: 12px; opacity: 0.6; }
-.empty h3 { font-size: 15px; color: #fff; margin: 0 0 6px; }
-.light .empty h3 { color: #111; }
+.empty .glyph { font-size: 34px; margin-bottom: 12px; opacity: 0.5; }
+.empty h3 { font-size: 15px; color: var(--ink); margin: 0 0 6px; }
 .empty p { font-size: 13px; margin: 0; }
 
 /* ---------------------------------------------------------------- footer */
 
 footer {
-  border-top: 1px solid var(--border);
-  padding: 32px 24px;
+  border-top: 1px solid var(--glass-line);
+  padding: 36px 24px;
   text-align: center;
   font-size: 12.5px;
-  color: #6b7280;
+  color: var(--ink-faint);
 }
-footer a { color: #8d99ae; text-decoration: none; }
-footer a:hover { color: var(--cyan); }
+footer a { color: var(--ink-dim); text-decoration: none; }
+footer a:hover { color: var(--ink); text-decoration: underline; }
 
-/* ---------------------------------------------------------------- media grid
-   Shared by the anime and games pages. Cards carry a 16:9 art slot on top and
-   text below, so a missing cover degrades to a letter tile instead of a hole. */
+/* --------------------------------------------------------- media grid
+   Shared by the anime and games pages. Cards carry a 16:9 art slot on top
+   and text below; a missing cover degrades to a letter tile. */
 
 .media-grid {
   display: grid;
@@ -266,21 +288,33 @@ footer a:hover { color: var(--cyan); }
 .media-card {
   display: flex;
   flex-direction: column;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  position: relative;
   overflow: hidden;
+  background: linear-gradient(160deg, var(--glass-strong), var(--glass) 55%);
+  border: 1px solid var(--glass-line);
+  border-radius: 18px;
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
   transition: transform .18s ease, border-color .18s ease;
+}
+.media-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  pointer-events: none;
+  z-index: 1;
 }
 .media-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(0, 245, 212, 0.32);
+  border-color: var(--glass-line-hi);
 }
 
 .media-art {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, #0d1117, #131a24);
+  background: linear-gradient(135deg, #0a0a0a, #151518);
   overflow: hidden;
 }
 .media-art img {
@@ -290,8 +324,7 @@ footer a:hover { color: var(--cyan); }
   display: block;
 }
 
-/* Fallback when there is no cover: a big letter on a gradient. Better than a
-   broken image icon, and it keeps the grid rhythm. */
+/* fallback when there is no cover: a big white letter on a dark tile. */
 .media-ph {
   width: 100%;
   height: 100%;
@@ -300,8 +333,8 @@ footer a:hover { color: var(--cyan); }
   justify-content: center;
   font-size: 42px;
   font-weight: 800;
-  color: rgba(255, 255, 255, 0.13);
-  background: linear-gradient(135deg, rgba(0, 245, 212, 0.08), rgba(0, 187, 249, 0.05));
+  color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
 }
 
 .media-body {
@@ -314,21 +347,21 @@ footer a:hover { color: var(--cyan); }
 .media-body h3 {
   font-size: 15px;
   font-weight: 700;
-  color: var(--text);
+  color: var(--ink);
   margin: 0;
   line-height: 1.3;
 }
 .media-body p {
   font-size: 13px;
   line-height: 1.55;
-  color: var(--muted);
+  color: var(--ink-dim);
   margin: 0;
 }
 
 .media-meta {
   font-size: 11.5px;
   font-weight: 600;
-  color: #00f5d4;
+  color: var(--ink-dim);
   letter-spacing: .02em;
 }
 
@@ -337,10 +370,10 @@ footer a:hover { color: var(--cyan); }
   padding-top: 8px;
   font-size: 12px;
   font-weight: 600;
-  color: #8d99ae;
+  color: var(--ink-faint);
   text-decoration: none;
 }
-.media-link:hover { color: #00f5d4; }
+.media-link:hover { color: var(--ink); }
 
 /* ------------------------------------------------------------- filter row */
 
@@ -354,53 +387,43 @@ footer a:hover { color: var(--cyan); }
 .filter-row input[type="search"] {
   flex: 1 1 240px;
   max-width: 380px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-line);
+  border-radius: 12px;
   padding: 10px 13px;
   font-size: 14px;
-  color: var(--text);
+  color: var(--ink);
   outline: none;
   font-family: inherit;
 }
-.filter-row input[type="search"]:focus {
-  border-color: rgba(0, 245, 212, 0.45);
-}
+.filter-row input[type="search"]:focus { border-color: rgba(255,255,255,0.4); }
 .filter-row .count {
   font-size: 12px;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--ink-faint);
 }
 
 /* ------------------------------------------------- screenshot project card
    A project card that leads with a real capture of the running app.
+   The image sits flush to the card edges, so the card padding is removed
+   and re-applied to the text block instead. */
 
-   The image sits flush to the card edges, so the card padding is removed and
-   re-applied to the text block instead; otherwise the shot floats in a border
-   and the card reads as two unrelated halves. */
-
-.card-shot {
-  padding: 0;
-  overflow: hidden;
-}
+.card-shot { padding: 0; }
 
 .card-shot .shot-frame {
   display: block;
   position: relative;
-  border-bottom: 1px solid var(--border);
-  background: #0b0d10;
+  border-bottom: 1px solid var(--glass-line);
+  background: #0a0a0a;
 }
 
-/* A viewport capture always ends mid-row, because a masonry feed has no clean
-   bottom edge. Fading the last few pixels into the card makes that read as a
-   deliberate crop instead of a cut-off image. */
 .card-shot .shot-frame::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
   height: 34px;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(11, 13, 16, 0), rgba(11, 13, 16, 0.92));
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.05));
 }
 
 .card-shot .shot-frame img {
@@ -415,4 +438,32 @@ footer a:hover { color: var(--cyan); }
 .card-shot .card-top { margin: 18px 20px 10px; }
 .card-shot p { margin: 0 20px; }
 .card-shot .tags { margin: 12px 20px 20px; }
+.card-shot .mono { margin: 12px 20px 20px; }
 
+/* -------------------------------------------------------------- blog bits */
+
+.post-card { display: block; }
+.post-card time {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* -------------------------------------------------------------- mobile */
+
+@media (max-width: 720px) {
+  .nav-inner { padding: 0 14px; height: 58px; }
+  .nav-links { gap: 12px; }
+  .nav-links a:not(.active):not(.nav-cta) { display: none; }
+
+  main { padding: 116px 16px 72px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .media-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 400px) {
+  h1 { font-size: 30px; }
+  .brand span { font-size: 14px; }
+}

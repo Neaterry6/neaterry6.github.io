@@ -255,7 +255,7 @@
 
     msg.textContent = 'Link sent to ' + OWNER_EMAIL + ' \u2014 open it on this device.';
     msg.classList.remove('hidden');
-    msg.style.color = '#22d3ee';
+    msg.style.color = '#f5f5f7';
   }
 
   async function signOut() {

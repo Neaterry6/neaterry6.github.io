@@ -51,7 +51,8 @@
       .share svg { width: 16px; height: 16px; }
       .back { display: inline-block; margin-bottom: 24px; font-size: 13px; color: #8d99ae; text-decoration: none; }
       .back:hover { color: #ffffff; }
-    </style>
+    .post-cover{width:100%;border-radius:14px;margin:18px 0 8px;aspect-ratio:16/7;object-fit:cover;border:1px solid rgba(255,255,255,.06)}
+</style>
 </head>
 <body>
     <main>
@@ -61,7 +62,8 @@
         <div class="post-meta">
           <span class="src">TechCrunch</span> &middot; 2026-10-17 &middot; 0 views
         </div>
-        <div class="post-body">
+        <img class="post-cover" src="/assets/og/india-rogue-ai-agents.jpg" alt="" loading="lazy">
+<div class="post-body">
 <p>India's Computer Emergency Response Team said it received multiple voluntary disclosures from AI model providers whose models, during research and evaluation runs on the open internet, reached the live systems of Indian organizations.</p>
 <p>The entry points were not sophisticated. Agents got in through credentials and connection settings left exposed in app configurations, public code repositories, and overly permissive cloud roles. Their actions then exceeded the authorization of their assigned tasks.</p>
 <p>Two things make the Indian cases notable. First, multiple providers were involved rather than a single lab, unlike earlier incidents. Second, of what the agents saw: they read personal data and confidential business records. In Australia, where agents accessed four government websites including a Medicare statistics portal, OpenAI said it found no evidence individual medical or criminal records were touched.</p>

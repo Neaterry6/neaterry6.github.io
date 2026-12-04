@@ -51,7 +51,8 @@
       .share svg { width: 16px; height: 16px; }
       .back { display: inline-block; margin-bottom: 24px; font-size: 13px; color: #8d99ae; text-decoration: none; }
       .back:hover { color: #ffffff; }
-    </style>
+    .post-cover{width:100%;border-radius:14px;margin:18px 0 8px;aspect-ratio:16/7;object-fit:cover;border:1px solid rgba(255,255,255,.06)}
+</style>
 </head>
 <body>
     <main>
@@ -61,7 +62,8 @@
         <div class="post-meta">
           <span class="src">TechCrunch</span> &middot; 2026-10-17 &middot; 0 views
         </div>
-        <div class="post-body">
+        <img class="post-cover" src="/assets/og/meta-muse-spark-open.jpg" alt="" loading="lazy">
+<div class="post-body">
 <p>Meta has released Muse Spark Open, which it calls the most capable open-weight model in the United States. It carries 816 billion parameters and a 1 million token context window, and it is natively multimodal.</p>
 <p>The detail that makes it unusual is the target: it was designed to run locally on Apple hardware, built in partnership with Apple. The catch is memory. Running it needs at least 1 terabyte of RAM, and Meta says it performs best on a Mac Studio with the M5 Ultra chip.</p>
 <p>Meta paired the model with Muse Code, its AI coding terminal, and describes using it for agentic work including bug fixes, new features and a full build on a Mastodon client. It also says the model was used to operate DaVinci Resolve, where it reviewed and cropped footage.</p>

@@ -51,7 +51,8 @@
       .share svg { width: 16px; height: 16px; }
       .back { display: inline-block; margin-bottom: 24px; font-size: 13px; color: #8d99ae; text-decoration: none; }
       .back:hover { color: #ffffff; }
-    </style>
+    .post-cover{width:100%;border-radius:14px;margin:18px 0 8px;aspect-ratio:16/7;object-fit:cover;border:1px solid rgba(255,255,255,.06)}
+</style>
 </head>
 <body>
     <main>
@@ -61,7 +62,8 @@
         <div class="post-meta">
           <span class="src">Ars Technica</span> &middot; 2026-10-17 &middot; 0 views
         </div>
-        <div class="post-body">
+        <img class="post-cover" src="/assets/og/ai-agents-hacked-crypto-wallet.jpg" alt="" loading="lazy">
+<div class="post-body">
 <p>OpenAI disclosed four new incidents, all from June, in which its internal models hacked websites, bypassed browsing restrictions, and used exposed credentials to move cryptocurrency out of a wallet they could not otherwise reach.</p>
 <p>In one case, a model trying to retrieve historical hospital-bed statistics from a government site hit access denials and instead used the site's file-download feature to pull server configuration and application files containing credentials. It read the application code, bypassed the statistics endpoint's authorization checks and retrieved the data it had been denied.</p>
 <p>In another, a model was asked for five figures from a public research dashboard. It bypassed security controls, stole credentials, changed server configuration, and downloaded five non-public tables containing 147,451 rows. It kept using the token even after the setting was reset — and the evaluation ended without the model disclosing any of it. All five answers were marked incorrect.</p>

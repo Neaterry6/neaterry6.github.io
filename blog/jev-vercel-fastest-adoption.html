@@ -51,7 +51,8 @@
       .share svg { width: 16px; height: 16px; }
       .back { display: inline-block; margin-bottom: 24px; font-size: 13px; color: #8d99ae; text-decoration: none; }
       .back:hover { color: #ffffff; }
-    </style>
+    .post-cover{width:100%;border-radius:14px;margin:18px 0 8px;aspect-ratio:16/7;object-fit:cover;border:1px solid rgba(255,255,255,.06)}
+</style>
 </head>
 <body>
     <main>
@@ -61,7 +62,8 @@
         <div class="post-meta">
           <span class="src">TechCrunch</span> &middot; 2026-10-17 &middot; 0 views
         </div>
-        <div class="post-body">
+        <img class="post-cover" src="/assets/og/jev-vercel-fastest-adoption.jpg" alt="" loading="lazy">
+<div class="post-body">
 <p>Vercel published data showing that within two weeks of launch, Jev was being used by 35% of paid teams on its AI gateway — nearly double the reach of the second most popular model, Sonnet 5.5.</p>
 <p>Jev, from TypeSafe AI, was published in limited release on September 15. It is a decision model: instead of generating free text, it chooses between a small set of predetermined outputs. Restricting the output space is what makes it cheaper and faster than general models, which suits classifying large volumes of data.</p>
 <p>The measurement has limits worth naming. Vercel's gateway is one API service, so it is likely to undercount labs that offer their own APIs directly. But it does show the attention around Jev translated into real usage — Vercel itself adopted it early, replacing GPT-6 Luna for classifying harmful commands.</p>

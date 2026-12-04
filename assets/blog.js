@@ -9,10 +9,27 @@
 (function () {
   'use strict';
 
-  var SUPABASE_URL = 'https://wfgpcsfypnzvqvivmxnq.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_wo_nSWO14-b20rx7xL_anw_2Z6PS8mg';
+  // Static: the post list ships in the repo, so the blog works with or
+  // without Supabase. Likes still hit Supabase when it is reachable.
+  var POSTS_URL = '/Data/posts.json';
 
-  var db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  var db = (window.supabase)
+    ? window.supabase.createClient('https://wfgpcsfypnzvqvivmxnq.supabase.co',
+        'sb_publishable_wo_nSWO14-b20rx7xL_anw_2Z6PS8mg')
+    : null;
+
+  function loadPosts() {
+    return fetch(POSTS_URL).then(function (r) {
+      if (!r.ok) throw new Error('posts feed: ' + r.status);
+      return r.json().then(function (d) {
+        var arr = (d && d.posts) ? d.posts : d;
+        arr = arr.map(function (p) { return { id: p.slug, slug: p.slug, title: p.title,
+          excerpt: p.excerpt, body: p.body, cover_url: p.cover_url, tags: p.tags,
+          published_at: p.published_at, views: p.views }; });
+        return arr;
+      });
+    });
+  }
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -82,6 +99,7 @@
     markLiked(postId, !wasLiked);
     paintLike(postId, !wasLiked, null);
 
+    if (!db) { markLiked(postId, !wasLiked); paintLike(postId, !wasLiked, null); return; }
     var res = await db.rpc('blog_toggle_like', { target: postId, liker: likerKey() });
 
     if (res.error || !res.data || !res.data[0]) {
@@ -215,25 +233,22 @@
     var list = $('postList');
     var empty = $('blogEmpty');
 
-    var res = await db.from('blog_posts')
-      .select('id,slug,title,excerpt,cover_url,tags,published_at,views')
-      .eq('status', 'published')
-      .order('published_at', { ascending: false })
-      .limit(100);
-
-    if (res.error) {
+    var posts;
+    try { posts = await loadPosts(); } catch (e) {
       list.innerHTML = '<p class="text-gray-400">Could not load posts just now.</p>';
       return;
     }
-
-    var posts = res.data || [];
+    posts = posts.filter(function (p) { return p.status !== 'draft'; })
+      .sort(function (a, b) { return String(b.published_at || '').localeCompare(String(a.published_at || '')); });
 
     // One call for every card's count, rather than one per card.
     var counts = {};
-    try {
-      var lc = await db.rpc('blog_like_counts');
-      (lc.data || []).forEach(function (r) { counts[r.post_id] = r.total; });
-    } catch (e) { /* counts are decorative; the page still works without them */ }
+    if (db) {
+      try {
+        var lc = await db.rpc('blog_like_counts');
+        (lc.data || []).forEach(function (r) { counts[r.post_id] = r.total; });
+      } catch (e) { /* counts are decorative */ }
+    }
 
     if (!posts.length) {
       list.innerHTML = '';
@@ -312,13 +327,15 @@
   // =================================================================== post
 
   async function loadPost(slug) {
-    var res = await db.from('blog_posts')
-      .select('id,slug,title,excerpt,body,cover_url,tags,published_at,views')
-      .eq('slug', slug)
-      .eq('status', 'published')
-      .maybeSingle();
-
-    if (res.error || !res.data) {
+    var all;
+    try { all = await loadPosts(); } catch (e) {
+      $('blogEmpty').classList.remove('hidden');
+      $('emptyTitle').textContent = 'Could not load the post';
+      return;
+    }
+    var hit = all.filter(function (p) { return p.slug === slug; })[0];
+    var res = { data: hit };
+    if (!res.data) {
       $('blogIndex').classList.add('hidden');
       $('blogPost').classList.add('hidden');
       $('blogEmpty').classList.remove('hidden');
@@ -337,10 +354,12 @@
     // Count comes from the database, not from local state — two visitors on
     // different devices must see the same number.
     var likeTotal = 0;
-    try {
-      var lr = await db.rpc('blog_like_count', { target: p.id });
-      likeTotal = lr.data || 0;
-    } catch (e) { /* decorative */ }
+    if (db) {
+      try {
+        var lr = await db.rpc('blog_like_count', { target: p.id });
+        likeTotal = lr.data || 0;
+      } catch (e) { /* decorative */ }
+    }
 
     $('postHead').innerHTML =
       '<div class="flex items-center gap-3 text-xs text-gray-500 mb-3">'
@@ -364,10 +383,8 @@
 
     // Count the read. Fire-and-forget: a failed counter must never stop the
     // article from rendering.
-    db.rpc('blog_count_view', { target: p.slug }).then(function (r) {
+    if (db) db.rpc('blog_count_view', { target: p.slug }).then(function (r) {
       if (r.error) return;
-      var meta = $('postHead').querySelector('span:last-child');
-      // Nothing to update in place — the number is decorative. Leave it.
     });
   }
 
@@ -379,7 +396,7 @@
     if (!btn) return;
     e.preventDefault();
     e.stopPropagation();
-    toggleLike(btn.getAttribute('data-like'));
+    if (db) toggleLike(btn.getAttribute('data-like'));
   });
 
   document.addEventListener('DOMContentLoaded', function () {

@@ -29,6 +29,54 @@
     <link rel="stylesheet" href="/assets/pages.css?v=glassbw4">
     <link rel="stylesheet" href="/assets/mobile-nav.css?v=2">
 
+    <style>
+        /* home-specific: hero, stats, carousel, blog feed, faq */
+        .hero{padding:56px 0 20px}
+        .hero h1{font-size:clamp(40px,7vw,72px);font-weight:800;letter-spacing:-2px;line-height:1.02;margin-bottom:14px}
+        .hero .tagline{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-faint);margin-bottom:18px}
+        .hero .lede{max-width:640px;font-size:18px;line-height:1.65;color:var(--ink-dim);font-weight:300}
+        .hero-cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+        .hero-cta a{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:var(--radius-sm)}
+        .hero-cta .primary{background:var(--ink);color:var(--bg);font-weight:700;border:none}
+        .hero-cta .ghost{background:transparent;color:var(--ink);border:1px solid var(--glass-line-hi);font-weight:600}
+        .hero-cta a:hover{opacity:.85}
+        .hero-cta svg{flex-shrink:0}
+        .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 0}
+        .stat{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--radius-sm);padding:18px 16px;backdrop-filter:blur(12px)}
+        .stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+        .stat span{display:block;margin-top:5px;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-faint)}
+        @media(max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+
+        .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:54px 0 20px}
+        .section-head h2{font-size:26px;font-weight:700;letter-spacing:-.5px}
+        .section-head a{font-size:13px;font-weight:600;color:var(--ink-dim);text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+        .section-head a:hover{color:var(--ink)}
+
+        /* carousel */
+        .carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--glass-line-hi) transparent}
+        .carousel::-webkit-scrollbar{height:6px}
+        .carousel::-webkit-scrollbar-thumb{background:var(--glass-line-hi);border-radius:3px}
+        .carousel .card-shot{min-width:300px;max-width:340px;scroll-snap-align:start;flex:none}
+        @media(max-width:640px){.carousel .card-shot{min-width:260px}}
+
+        /* blog feed */
+        .post-list{display:grid;gap:10px}
+        .post-row{display:flex;gap:14px;align-items:flex-start;background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--radius-sm);padding:16px 18px;backdrop-filter:blur(12px);text-decoration:none;transition:background .2s,border-color .2s}
+        .post-row:hover{background:var(--glass-md);border-color:var(--glass-line-hi)}
+        .post-row .post-tag{flex:none;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-faint);background:var(--glass-strong);border-radius:6px;padding:4px 9px;margin-top:3px;white-space:nowrap}
+        .post-row h3{font-size:15px;font-weight:700;letter-spacing:-.2px;line-height:1.35;margin-bottom:4px}
+        .post-row p{font-size:13px;color:var(--ink-dim);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+        /* faq */
+        .faq{display:grid;gap:10px}
+        .faq details{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--radius-sm);padding:16px 20px;backdrop-filter:blur(12px)}
+        .faq summary{font-weight:600;font-size:14.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink)}
+        .faq summary::-webkit-details-marker{display:none}
+        .faq summary::after{content:"+";font-size:18px;color:var(--ink-faint);font-weight:400}
+        .faq details[open] summary::after{content:"\2014"}
+        .faq details p{margin-top:10px;font-size:14px;line-height:1.6;color:var(--ink-dim)}
+    </style>
+
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"BrokenisXoxo","alternateName":["brokenXoxo","Heisbroken"],"url":"https://github.com/BrokenisXoxo","sameAs":["https://github.com/BrokenisXoxo","https://vercel.com/brokenisxoxo"]}
     </script>
@@ -61,20 +109,40 @@
     </nav>
 
     <main>
-        <div class="eyebrow">Full-stack &middot; AI Engineer</div>
-        <h1>He builds things,<br>then ships them.</h1>
-        <p class="lede">Platforms, APIs and client work — mostly zero-dependency by choice, so there's fewer things to break. Four featured builds below, the full shelf on the projects page.</p>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="tagline">Builder. Problem solver. Lifelong learner.</div>
+            <h1>Real systems.<br>Real constraints.<br>Zero bloat.</h1>
+            <p class="lede">Full-stack developer and AI engineer. I build WhatsApp agents on Baileys, streaming media APIs and zero-dependency npm libraries — 14 live builds, 10 packages on npm, most of them shipping with no runtime deps.</p>
+            <div class="hero-cta">
+                <a class="primary" href="/projects.html">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    See the work
+                </a>
+                <a class="ghost" href="/resume.html">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                    Résumé
+                </a>
+            </div>
+            <div class="stats">
+                <div class="stat"><b>10</b><span>npm packages</span></div>
+                <div class="stat"><b>265</b><span>repositories</span></div>
+                <div class="stat"><b>244</b><span>GitHub stars</span></div>
+                <div class="stat"><b>14</b><span>live builds</span></div>
+            </div>
+        </section>
 
-        <h2>Featured builds</h2>
-        <div class="grid grid-2" style="margin-bottom:8px">
+        <!-- FEATURED BUILD CAROUSEL -->
+        <div class="section-head">
+            <h2>Featured builds</h2>
+            <a href="/projects.html">All 14 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <div class="carousel">
             <a class="card card-shot" href="https://snippetlab-delta.vercel.app/" target="_blank" rel="noopener">
                 <div class="shot-frame overflow-hidden">
                     <img src="assets/shots/snippetlab.jpg" alt="SnippetLab — live app screenshot" loading="lazy" decoding="async" width="2560" height="1320">
                 </div>
-                <div class="card-top">
-                    <h3>SnippetLab</h3>
-                    <span class="badge">Code Shelf</span>
-                </div>
+                <div class="card-top"><h3>SnippetLab</h3><span class="badge">Code Shelf</span></div>
                 <p>Community code shelf — realtime chatroom, saved snippets, comments and a Cmd-K palette.</p>
                 <div class="tags"><span class="tag">React</span><span class="tag">Realtime</span></div>
             </a>
@@ -82,10 +150,7 @@
                 <div class="shot-frame overflow-hidden">
                     <img src="assets/shots/bettyglow.jpg" alt="BettyGlow Plug — live app screenshot" loading="lazy" decoding="async" width="2560" height="1320">
                 </div>
-                <div class="card-top">
-                    <h3>BettyGlow Plug</h3>
-                    <span class="badge">E-commerce</span>
-                </div>
+                <div class="card-top"><h3>BettyGlow Plug</h3><span class="badge">E-commerce</span></div>
                 <p>Beauty and skincare storefront — catalogue, product detail pages and a checkout flow.</p>
                 <div class="tags"><span class="tag">Storefront</span><span class="tag">Checkout</span></div>
             </a>
@@ -93,10 +158,7 @@
                 <div class="shot-frame overflow-hidden">
                     <img src="assets/shots/anon-v2.jpg" alt="Anon V2 — live app screenshot" loading="lazy" decoding="async" width="2560" height="1320">
                 </div>
-                <div class="card-top">
-                    <h3>Anon V2</h3>
-                    <span class="badge">Social</span>
-                </div>
+                <div class="card-top"><h3>Anon V2</h3><span class="badge">Social</span></div>
                 <p>Anonymous messaging front end — clean, minimal, built for quick drop-and-go notes.</p>
                 <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span></div>
             </a>
@@ -104,29 +166,93 @@
                 <div class="shot-frame overflow-hidden">
                     <img src="assets/shots/craftman.jpg" alt="Craftman Studio — live app screenshot" loading="lazy" decoding="async" width="2560" height="1320">
                 </div>
-                <div class="card-top">
-                    <h3>Craftman Studio</h3>
-                    <span class="badge">Creative</span>
-                </div>
+                <div class="card-top"><h3>Craftman Studio</h3><span class="badge">Creative</span></div>
                 <p>Studio platform build — project showcases and creative tooling.</p>
                 <div class="tags"><span class="tag">Portfolio</span><span class="tag">Tooling</span></div>
             </a>
+            <a class="card card-shot" href="/projects.html" target="_blank" rel="noopener">
+                <div class="shot-frame overflow-hidden">
+                    <img src="assets/shots/agent-seven.jpg" alt="Agent Seven — live app screenshot" loading="lazy" decoding="async" width="2560" height="1320">
+                </div>
+                <div class="card-top"><h3>Agent Seven</h3><span class="badge">WhatsApp Agent</span></div>
+                <p>Agentic WhatsApp AI — the bot I actually run in my own chats. Multi-model failover, memory, tools.</p>
+                <div class="tags"><span class="tag">Node.js</span><span class="tag">Baileys</span></div>
+            </a>
+            <a class="card card-shot" href="/projects.html" target="_blank" rel="noopener">
+                <div class="shot-frame overflow-hidden">
+                    <img src="assets/shots/jespire.jpg" alt="Jespire — live app screenshot" loading="lazy" decoding="async" width="2560" height="1320">
+                </div>
+                <div class="card-top"><h3>Jespire</h3><span class="badge">Platform</span></div>
+                <p>Full-stack platform build — auth, dashboards and admin flows.</p>
+                <div class="tags"><span class="tag">Full-stack</span></div>
+            </a>
         </div>
 
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:36px">
-            <a class="card" href="/projects.html" style="flex:1 1 220px;display:flex;align-items:center;justify-content:space-between;padding:20px 22px">
+        <!-- FROM THE BLOG -->
+        <div class="section-head">
+            <h2>From the blog</h2>
+            <a href="/blog.html">All posts <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <div class="post-list" id="homeBlog">
+            <div class="post-row" style="cursor:default;background:var(--glass-md)">
+                <span class="post-tag">loading</span>
+                <div><h3>Pulling the latest posts…</h3><p>Posts load from the feed.</p></div>
+            </div>
+        </div>
+        <script>
+            (function(){
+                fetch('/Data/posts.json').then(function(r){return r.json()}).then(function(d){
+                    var posts = (d.posts||d).slice(0,3);
+                    if(!posts.length) return;
+                    var host = document.querySelector('#homeBlog');
+                    host.innerHTML = posts.map(function(p){
+                        var title = p.title || p.slug || 'post';
+                        var body = (p.excerpt||p.body||'').replace(/<[^>]+>/g,'').slice(0,160);
+                        var tag = (p.tag||p.category||'note').toString().toLowerCase();
+                        return '<a class="post-row" href="/blog/'+encodeURIComponent(p.slug)+'.html">'+
+                            '<span class="post-tag">'+tag+'</span>'+
+                            '<div><h3>'+title.replace(/</g,'&lt;')+'</h3><p>'+body.replace(/</g,'&lt;')+'…</p></div></a>';
+                    }).join('');
+                }).catch(function(){
+                    var host = document.querySelector('#homeBlog');
+                    if(host) host.innerHTML = '<a class="post-row" href="/blog.html"><span class="post-tag">blog</span><div><h3>Read the blog</h3><p>Posts, notes and build logs.</p></div></a>';
+                });
+            })();
+        </script>
+
+        <!-- FAQ -->
+        <div class="section-head"><h2>Common questions</h2></div>
+        <div class="faq">
+            <details>
+                <summary>What do you actually build?</summary>
+                <p>Three lanes: production WhatsApp agents (Baileys-based, the one you're reading is one of them), streaming and media APIs, and zero-dependency npm libraries. Most of the npm stuff ships with no runtime deps, full TypeScript types and dual ESM + CJS builds.</p>
+            </details>
+            <details>
+                <summary>Why zero-dependency by default?</summary>
+                <p>Fewer things to break, smaller installs, faster cold starts. When a library can do the job with nothing but the language standard library, that's the answer. Dependencies only when they genuinely earn the weight.</p>
+            </details>
+            <details>
+                <summary>Do you take on work?</summary>
+                <p>Yes — the guestbook and WhatsApp are open. If you have a build in mind, a bot to ship, or an API that needs to exist, say so. I answer fast.</p>
+            </details>
+        </div>
+
+        <!-- OPEN TO -->
+        <div class="section-head"><h2>Open to</h2></div>
+        <div class="grid grid-2" style="gap:12px">
+            <a class="card" href="/guestbook.html" style="display:flex;align-items:center;justify-content:space-between;padding:20px 22px;text-decoration:none">
                 <div>
-                    <h3 style="margin-bottom:4px">All projects</h3>
-                    <p>14 builds, 10 npm packages.</p>
+                    <h3 style="margin-bottom:4px">Build with me</h3>
+                    <p>Drop a note in the guestbook — I read every one.</p>
                 </div>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-faint);flex-shrink:0" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
-            <a class="card" href="/resume.html" style="flex:1 1 220px;display:flex;align-items:center;justify-content:space-between;padding:20px 22px">
+            <a class="card" href="https://wa.me/2348120478393" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;padding:20px 22px;text-decoration:none">
                 <div>
-                    <h3 style="margin-bottom:4px">Resume</h3>
-                    <p>What I do, when, how.</p>
+                    <h3 style="margin-bottom:4px">WhatsApp</h3>
+                    <p>+234 812 047 8393 — fastest reply.</p>
                 </div>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-faint);flex-shrink:0" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-faint);flex-shrink:0" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
             </a>
         </div>
     </main>
@@ -135,6 +261,7 @@
         &copy; 2020&ndash;2026 Heisbroken &middot;
         <a href="/projects.html">Projects</a> &middot;
         <a href="/blog.html">Blog</a> &middot;
+        <a href="/uses.html">Uses</a> &middot;
         <a href="https://github.com/Neaterry6" target="_blank" rel="noopener">GitHub</a>
     </footer>
 

@@ -113,6 +113,7 @@ const PROJECTS = [
   ['Amazing Bot', 'WhatsApp', 'Powerful multi-device WhatsApp bot with 600+ commands: AI chat, image reactions, downloads, sports, games.', ['WhatsApp', 'Baileys', 'Node.js'], 'https://github.com/Neaterry6/Amazing-Botv2'],
   ['Trust Lab API', 'Backend', 'Movie + live sports API platform with 80+ endpoints, React docs playground frontend and admin panel.', ['Express', 'React', 'Vite'], 'https://github.com/Neaterry6'],
   ['Anon', 'Social', 'Anonymous social platform focused on anonymous messages, social posting and community-style interactions.', ['React', 'Next.js', 'TypeScript'], 'https://anon-v2-indol.vercel.app/'],
+  ['Study Bud', 'Web App · Study', 'Four-page study app — landing, study, results and profile — with a built-in timer, quiz engine and streaks.', ['React', 'Vite'], 'https://study-bud-git-main-neaterry6s-projects.vercel.app/'],
 ];
 
 const NPM = [

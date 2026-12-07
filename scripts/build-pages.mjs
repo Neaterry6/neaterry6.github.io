@@ -49,11 +49,11 @@ function shell({ slug, title, description, body }) {
     <meta property="og:url" content="${SITE}/${slug}.html">
     <meta property="og:title" content="${title} — brokenXoxo">
     <meta property="og:description" content="${description}">
-    <meta property="og:image" content="${SITE}/og-image.png">
+    <meta property="og:image" content="${SITE}/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${title} — brokenXoxo">
     <meta name="twitter:description" content="${description}">
-    <meta name="twitter:image" content="${SITE}/og-image.png">
+    <meta name="twitter:image" content="${SITE}/og-image.jpg">
 
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="icon" href="/logo-mark.svg" type="image/svg+xml">

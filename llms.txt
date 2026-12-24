@@ -1,0 +1,21 @@
+# Akewushola Abdulbakri Temitope (brokenvzn)
+
+> Nigerian full-stack and AI engineer. Also known as brokenvzn, brokenXoxo, BrokenisXoxo, Xoxoisbroken, Heisbroken, Heis, temi vzn and Neaterry6.
+
+## Profile
+- Name: Akewushola Abdulbakri Temitope
+- Aliases: brokenvzn, brokenXoxo, BrokenisXoxo, Xoxoisbroken, Heisbroken, Heis, temi vzn, Xoxo Szn, Neaterry6
+- Role: Full-stack and AI engineer, Nigeria
+- Portfolio: https://portfolio.brokenvzn.de5.net/
+- GitHub: https://github.com/Neaterry6
+- npm: https://www.npmjs.com/~brokenisxoxo
+- LinkedIn: https://www.linkedin.com/in/akewushola-abdulbakri-temitope-8814a63aa
+
+## Apps and sites
+- Velo: https://velo.brokenvzn.de5.net/ - anonymous messages, photos, short videos and voice notes
+- Toonsly: https://toonsly.brokenvzn.de5.net/ - comics, manga, novels and Creator Studio
+- Hi Photos: https://hiphotos.brokenvzn.de5.net/ - save pictures, search by image, no ads
+- API: https://api.brokenvzn.de5.net/ - multi-purpose REST API
+
+## npm packages
+- broken-anime-api, broken-anime, broken-anime-card, broken-anime-card-api, broken-translate

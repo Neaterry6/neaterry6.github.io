@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://neaterry6.github.io';
+const SITE = 'https://portfolio.brokenvzn.de5.net';
 
 const NAV = [
   ['/', 'Home', 'home'],
@@ -100,8 +100,10 @@ ${body}
 // --------------------------------------------------------------- projects
 
 const PROJECTS = [
-  ['Hi Photos', 'AI · Image Discovery', 'Pinterest-inspired image platform with AI-powered search and chat. Built with React, Node.js, Express and Supabase.', ['React', 'Node.js', 'Supabase', 'AI'], 'https://hi-photos-production.up.railway.app/'],
-  ['BROKEN Movies', 'Streaming', 'Netflix-style platform with real playable movies, TV series, anime, Nollywood, BL and K-Dramas. My List, watch history, quality selector.', ['JavaScript', 'HLS.js', 'REST API'], 'https://neaterry6.github.io/BROKEN-Movies/'],
+  ['Velo', 'Social · Android + Web', 'Anonymous messages, photos, short videos and voice notes with one short link. Web app plus a native Kotlin Android app. Built by Akewushola Abdulbakri Temitope (brokenvzn).', ['React', 'Node.js', 'Kotlin', 'Android'], 'https://velo.brokenvzn.de5.net/'],
+  ['Toonsly', 'Comics · Manga · Creator Studio', 'Read comics, manhwa, manga and novels with live translation, AI voice narration and a vertical reader — plus a Creator Studio to write and publish your own. Android app and web.', ['JavaScript', 'Android', 'AI'], 'https://toonsly.brokenvzn.de5.net/'],
+  ['Hi Photos', 'AI · Image Discovery', 'Free picture app: save pictures and clips to boards, search by image, and chat. No ads, no trackers. Built with React, Node.js, Express and Supabase.', ['React', 'Node.js', 'Supabase', 'AI'], 'https://hiphotos.brokenvzn.de5.net/'],
+  ['BROKEN Movies', 'Streaming', 'Netflix-style platform with real playable movies, TV series, anime, Nollywood, BL and K-Dramas. My List, watch history, quality selector.', ['JavaScript', 'HLS.js', 'REST API'], 'https://portfolio.brokenvzn.de5.net/BROKEN-Movies/'],
   ['flixmovies', 'Streaming', 'Modern movie discovery platform with a clean responsive interface. TMDB-backed with direct stream links.', ['React', 'TMDB API'], 'https://flixmovies-production.up.railway.app/'],
   ['Brokenvzn AI', 'AI Assistant', 'Intelligent conversational AI with memory, tool calling and grounded knowledge base. Answers from facts, never invents.', ['React', 'Node.js', 'LLM'], 'https://brokenvzn-ai.vercel.app'],
   ['Codex Agent', 'AI Coding', 'AI coding assistant that helps developers write, understand and improve code. Gemini-powered.', ['React', 'Node.js', 'Gemini'], 'https://codexagent-production.up.railway.app/'],

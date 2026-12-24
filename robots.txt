@@ -3,4 +3,4 @@ User-agent: *
 Disallow: /bhr6ojytu5baa3tfox3o.html
 Allow: /
 
-Sitemap: https://neaterry6.github.io/sitemap.xml
+Sitemap: https://portfolio.brokenvzn.de5.net/sitemap.xml

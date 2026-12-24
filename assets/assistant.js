@@ -37,7 +37,7 @@
     whatsapp: '+234 812 047 8393',
     instagram: '@broken_vzn',
     tiktok: '@bnlsquad_boybroken',
-    site: 'https://neaterry6.github.io',
+    site: 'https://portfolio.brokenvzn.de5.net',
     status: 'Available for opportunities',
     bio: 'Builds WhatsApp automation, AI agents and open-source APIs. Prefers shipping something people actually use over polishing something nobody opens.',
     repos: '50+',

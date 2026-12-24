@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = '/home/Scripts/portfolio-site'
 OUT_BLOG = os.path.join(ROOT, 'blog')
 OUT_OG = os.path.join(ROOT, 'assets', 'og')
-SITE = 'https://neaterry6.github.io'
+SITE = 'https://portfolio.brokenvzn.de5.net'
 
 W, H = 1200, 630
 SCALE = 2                      # draw at 2x, downsample with LANCZOS

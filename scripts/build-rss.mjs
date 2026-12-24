@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://neaterry6.github.io';
+const SITE = 'https://portfolio.brokenvzn.de5.net';
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://wfgpcsfypnzvqvivmxnq.supabase.co';
 const KEY = process.env.SUPABASE_SERVICE_KEY || 'sb_publishable_wo_nSWO14-b20rx7xL_anw_2Z6PS8mg';
